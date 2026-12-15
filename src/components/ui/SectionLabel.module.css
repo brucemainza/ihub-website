@@ -1,0 +1,33 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rule {
+  position: relative;
+  flex: 1;
+  max-width: 280px;
+  height: 1px;
+  background: var(--rule-10);
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--rule-40);
+  transform-origin: left;
+  animation: draw 1.2s var(--ease-out) both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 30%;
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

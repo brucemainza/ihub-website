@@ -1,0 +1,37 @@
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+}
+
+.mark {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.word {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.descriptor {
+  font-family: var(--mono);
+  font-size: 8px;
+  line-height: 6px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-58);
+}

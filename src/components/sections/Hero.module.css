@@ -1,0 +1,126 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  min-height: 560px;
+  padding-bottom: 48px;
+  overflow: hidden;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+/* The tilted dashboard: wide screens only, behind the title, fading in from the right. */
+.visual {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: var(--gutter);
+  width: min(48vw, 760px);
+  transform: translateY(-46%);
+  pointer-events: none;
+}
+
+/* Rotating first word */
+.rotator {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+}
+
+.rotatorSizer {
+  visibility: hidden;
+}
+
+.rotatorWord {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  transform: translateY(105%);
+  opacity: 0;
+}
+
+.rotatorWord[data-state='in'] {
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform 0.9s var(--ease-out),
+    opacity 0.5s ease;
+}
+
+.rotatorWord[data-state='out'] {
+  transform: translateY(-105%);
+  opacity: 0;
+  transition:
+    transform 0.9s var(--ease-out),
+    opacity 0.6s ease;
+}
+
+.title {
+  font-size: clamp(3rem, 8vw, 9rem);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.line {
+  display: block;
+  animation: rise 1.2s var(--ease-out) both;
+}
+
+.thin {
+  font-weight: 100;
+  animation-delay: calc(var(--intro) + 0.05s);
+}
+
+.bold {
+  font-weight: 700;
+  animation-delay: calc(var(--intro) + 0.17s);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 48px;
+  margin-top: 32px;
+  animation: appear 1.2s var(--ease-out) calc(var(--intro) + 0.4s) both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (min-width: 768px) {
+  .footer {
+    margin-top: 64px;
+    padding-left: 8px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .visual {
+    display: block;
+  }
+}

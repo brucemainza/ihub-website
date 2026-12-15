@@ -1,0 +1,259 @@
+/* Design tokens. Every colour, timing and width used by the components is defined here. */
+:root {
+  /* Light theme. --fg and --surface are RGB triples so any alpha can be drawn from them. */
+  --fg: 10 10 10;
+  --surface: 255 255 255;
+  --bg: #ffffff;
+  --panel: #fafafa;
+  --ink: #0a0a0a;
+  --on-ink: #ffffff;
+  --ink-85: rgb(var(--fg) / 0.85);
+  --ink-72: rgb(var(--fg) / 0.72);
+  --ink-58: rgb(var(--fg) / 0.6);
+  --ink-30: rgb(var(--fg) / 0.32);
+  --rule-5: rgb(var(--fg) / 0.07);
+  --rule-10: rgb(var(--fg) / 0.12);
+  --rule-20: rgb(var(--fg) / 0.22);
+  --rule-40: rgb(var(--fg) / 0.42);
+  --control: #71717a;
+  --data: #a1a1aa;
+  /* One colour per data domain. Validated as a categorical set on the dark surface
+     (lightness band, chroma, colour-blind separation, 3:1 contrast). Order is fixed. */
+  --c-research: #257de0;
+  --c-students: #00a888;
+  --c-staff: #c98500;
+  --c-learning: #6a4ce2;
+  --c-reporting: #d6457f;
+  --spectrum: linear-gradient(
+    90deg,
+    var(--c-research),
+    var(--c-students),
+    var(--c-staff),
+    var(--c-learning),
+    var(--c-reporting)
+  );
+  --chart-grid: rgb(var(--fg) / 0.08);
+  --chart-axis: rgb(var(--fg) / 0.5);
+  /* One typeface across the site: Inter. Small text is set slim (300). */
+  --mono: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --slim: 300;
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-change: cubic-bezier(0.22, 1, 0.36, 1);
+  --max: 1600px;
+  /* Cursors: system ones by default; chart cursors where there is a mouse (below). */
+  --cursor: auto;
+  --cursor-pointer: pointer;
+  --cursor-loading: progress;
+  /* Opening animations wait for the page loader to clear. */
+  --intro: 0.8s;
+  --gutter: 16px;
+  --section-pad: 96px;
+  color-scheme: light;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --section-pad: 128px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+  font-weight: var(--slim);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgb(var(--fg) / 0.12);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: var(--cursor-pointer);
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 1px solid rgb(var(--fg) / 0.6);
+  outline-offset: 4px;
+}
+
+/* Shared layout and type helpers */
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: var(--slim);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-72);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -100px;
+  z-index: 400;
+  background: var(--ink);
+  color: var(--on-ink);
+  padding: 12px 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Chart cursors on devices with a mouse: an arrow with a bar chart, blue over anything
+   clickable, and a donut while the page loads. Touch screens keep their own behaviour. */
+@media (pointer: fine) {
+  :root {
+    --cursor: url('/cursors/chart.svg') 2 2, auto;
+    --cursor-pointer: url('/cursors/chart-pointer.svg') 2 2, pointer;
+    --cursor-loading: url('/cursors/chart-loading.svg') 2 2, progress;
+  }
+}
+
+html,
+body {
+  cursor: var(--cursor);
+}
+
+a,
+summary,
+[role='button'] {
+  cursor: var(--cursor-pointer);
+}
+
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+/* Page content stacks above fixed decorations such as the page loader's backdrop. */
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Text set in the domain spectrum. */
+.spectrum-text {
+  background: var(--spectrum);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Lifecycle chip: Live, Pilot or Roadmap. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-72);
+}
+
+.status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+
+.status[data-status='Live']::before {
+  background: currentColor;
+  box-shadow: 0 0 0 3px rgb(var(--fg) / 0.1);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.status[data-status='Pilot']::before {
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgb(var(--fg) / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

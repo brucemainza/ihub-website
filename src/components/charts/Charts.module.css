@@ -1,0 +1,342 @@
+/* Shared chart marks. Colour comes from --c; text always uses the text inks. */
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  /* Shapes inside an SVG cannot own a scroll timeline, so the chart's root owns it. */
+  view-timeline: --chart block;
+}
+
+.grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+}
+
+.axis {
+  stroke: rgb(var(--fg) / 0.16);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--chart-axis);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.directLabel {
+  fill: var(--ink-85);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.line {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: draw 1.6s var(--ease-change) both;
+  animation-timeline: --chart;
+  animation-range: entry 0% entry 25%;
+}
+
+.areaFill {
+  animation: fade 1.6s ease both;
+  animation-timeline: --chart;
+  animation-range: entry 0% entry 25%;
+}
+
+.endPoint {
+  fill: var(--c);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+.hit circle {
+  fill: var(--c);
+  stroke: var(--bg);
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.hit:hover circle {
+  opacity: 1;
+}
+
+.columnGroup {
+  cursor: var(--cursor);
+}
+
+.column {
+  fill: var(--c);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: rise 1s var(--ease-change) both;
+  animation-timeline: --chart;
+  animation-range: entry 0% entry 25%;
+  transition: opacity 0.2s;
+}
+
+.columnGroup:hover .column {
+  opacity: 0.75;
+}
+
+/* Horizontal bars, in HTML so labels stay crisp at any width. */
+.barList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.barList li {
+  display: grid;
+  grid-template-columns: minmax(84px, 38%) 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.barLabel {
+  overflow: hidden;
+  font-size: 11px;
+  color: var(--ink-72);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.barTrack {
+  height: 8px;
+  background: rgb(var(--fg) / 0.05);
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background: var(--c);
+  border-radius: 0 4px 4px 0;
+  transform-origin: left;
+  animation: grow 1s var(--ease-change) both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 25%;
+}
+
+.barList li:hover .bar {
+  opacity: 0.75;
+}
+
+.barValue {
+  min-width: 3.5ch;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-align: right;
+  color: var(--ink-85);
+}
+
+/* Donut */
+.donut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.donut svg {
+  width: 100%;
+  max-width: 132px;
+  height: auto;
+}
+
+.donutTrack {
+  fill: none;
+  stroke: rgb(var(--fg) / 0.08);
+  stroke-width: 10;
+}
+
+.donutArc {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 10;
+  stroke-linecap: round;
+  animation: fade 1.2s ease both;
+}
+
+.donutValue {
+  fill: var(--ink);
+  font-size: 17px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.donutLabel {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-58);
+}
+
+/* Heatmap: one hue, faint for little, full for most. */
+.heat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.heatGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.heatRow {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.heatRowLabel {
+  width: 28px;
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--chart-axis);
+}
+
+.heatCell {
+  flex: 1;
+  aspect-ratio: 1.6;
+  min-width: 0;
+  background: var(--c);
+  border-radius: 2px;
+  animation: fade 0.8s ease both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 25%;
+}
+
+.heatLegend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--chart-axis);
+}
+
+.heatRamp {
+  width: 64px;
+  height: 6px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 12%, transparent), var(--c));
+}
+
+/* Steps: an ordinal stacked bar with 2px gaps, legend beside. */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stepBar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+}
+
+.stepSegment {
+  background: var(--c);
+  transform-origin: left;
+  animation: grow 0.9s var(--ease-change) both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 25%;
+}
+
+.stepSegment:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.stepSegment:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.stepLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.stepLegend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--ink-72);
+}
+
+.stepLegend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--c);
+}
+
+.stepLegend strong {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-85);
+}
+
+.stepLegend em {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-style: normal;
+  color: var(--ink-58);
+}
+
+/* Sparkline */
+.spark {
+  display: block;
+  width: 80px;
+  height: 24px;
+}
+
+.spark path {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: draw 1.4s var(--ease-change) 0.3s both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

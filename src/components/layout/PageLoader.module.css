@@ -1,0 +1,91 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: var(--bg);
+  cursor: var(--cursor-loading);
+  animation: out 0.45s var(--ease-out) calc(var(--intro) - 0.15s) forwards;
+}
+
+.chart {
+  position: relative;
+  width: 132px;
+  height: 72px;
+}
+
+.bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 0 4px;
+}
+
+.bars span {
+  flex: 1;
+  height: calc(30% + var(--i) * 17%);
+  background: var(--c);
+  border-radius: 4px 4px 0 0;
+  transform-origin: bottom;
+  animation: rise 0.9s var(--ease-change) calc(var(--i) * 0.08s) infinite alternate both;
+}
+
+.line {
+  position: absolute;
+  inset: -6px 0 auto;
+  width: 100%;
+  height: 60px;
+  overflow: visible;
+}
+
+.line path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  vector-effect: non-scaling-stroke;
+  animation: draw 0.9s var(--ease-change) 0.1s both;
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-58);
+}
+
+@keyframes rise {
+  from {
+    transform: scaleY(0.25);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    display: none;
+  }
+}

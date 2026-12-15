@@ -1,0 +1,404 @@
+/* Projector presentation: big type, sized from the screen itself so it reads from the back of a room. */
+.presenter {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--bg);
+  color: var(--ink);
+  outline: none;
+  animation: open 0.5s var(--ease-change) both;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+  padding: 1.4vh 2.4vw;
+  border-bottom: 1px solid var(--rule-10);
+}
+
+.brand {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(14px, 1vw, 20px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-72);
+}
+
+.brand svg {
+  color: var(--c-research);
+}
+
+.tabs {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 0.4vw;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 1vh 1.2vw;
+  font-size: clamp(15px, 1.15vw, 24px);
+  font-weight: 300;
+  color: var(--ink-58);
+  border-bottom: 3px solid transparent;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.tab span {
+  font-size: 0.75em;
+  color: var(--ink-58);
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab[aria-current='true'] {
+  color: var(--ink);
+  font-weight: 400;
+  border-bottom-color: var(--c-research);
+}
+
+.controls {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon,
+.exit {
+  display: grid;
+  place-items: center;
+  height: clamp(36px, 2.6vw, 52px);
+  border: 1px solid var(--rule-20);
+  transition:
+    border-color 0.3s,
+    background-color 0.3s;
+}
+
+.icon {
+  width: clamp(36px, 2.6vw, 52px);
+}
+
+.icon:disabled {
+  opacity: 0.3;
+}
+
+.icon:not(:disabled):hover,
+.exit:hover {
+  border-color: var(--ink);
+}
+
+.exit {
+  padding: 0 1.2vw;
+  font-size: clamp(13px, 0.9vw, 18px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--on-ink);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Slide */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
+  gap: 3vw;
+  min-height: 0;
+  padding: 4vh 2.4vw 3vh;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  overflow-y: auto;
+  gap: 2.4vh;
+  min-height: 0;
+  animation: rise 0.7s var(--ease-change) both;
+}
+
+.kicker {
+  font-size: clamp(14px, 1.05vw, 22px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-research);
+}
+
+.title {
+  font-size: clamp(44px, 5.2vw, 120px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.detail {
+  font-size: clamp(17px, 1.35vw, 30px);
+  line-height: 1.5;
+  color: var(--ink-85);
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6vh;
+}
+
+.points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9vw;
+  font-size: clamp(16px, 1.2vw, 27px);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.points svg {
+  flex-shrink: 0;
+  width: 1.4em;
+  height: 1.4em;
+  margin-top: 0.05em;
+  color: var(--c-research);
+}
+
+.agenda {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule-10);
+}
+
+.agenda button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4vh 1vw;
+  width: 100%;
+  padding: 2vh 0;
+  text-align: left;
+  border-bottom: 1px solid var(--rule-10);
+  transition: background-color 0.3s;
+}
+
+.agenda button:hover {
+  background: rgb(var(--fg) / 0.03);
+}
+
+.agenda span {
+  font-size: clamp(14px, 1vw, 22px);
+  color: var(--c-research);
+}
+
+.agenda strong {
+  font-size: clamp(22px, 1.9vw, 42px);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.agenda em {
+  grid-column: 2;
+  font-size: clamp(14px, 1vw, 22px);
+  font-style: normal;
+  line-height: 1.45;
+  color: var(--ink-72);
+}
+
+.visual {
+  display: flex;
+  min-height: 0;
+  padding: 2vh 2vw;
+  background: var(--panel);
+  border: 1px solid var(--rule-10);
+  animation: rise 0.8s var(--ease-change) 0.08s both;
+}
+
+.fit {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.fitInner {
+  flex-shrink: 0;
+}
+
+/* Overview slide */
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.planeLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-58);
+}
+
+.planeLabel i {
+  width: 9px;
+  height: 9px;
+  background: var(--c-research);
+}
+
+.planeLabel i[data-plane='control'] {
+  background: var(--c-learning);
+}
+
+.controlRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.dataRow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+}
+
+.dataCell {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.flow {
+  position: absolute;
+  top: 50%;
+  left: -10px;
+  width: 10px;
+  height: 2px;
+  overflow: hidden;
+  background: var(--rule-20);
+}
+
+.flow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--c-research), transparent);
+  animation: across 1.8s linear infinite;
+}
+
+.dataCell + .dataCell {
+  margin-left: 10px;
+}
+
+.node {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--rule-10);
+  border-top: 3px solid var(--c-research);
+}
+
+.node[data-plane='control'] {
+  border-style: dashed;
+  border-top: 3px solid var(--c-learning);
+}
+
+.node strong {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.node em {
+  font-size: 12px;
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-58);
+}
+
+.node p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-72);
+}
+
+/* Footer progress */
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1.6vh 2.4vw 2.2vh;
+}
+
+.progress span {
+  flex: 1;
+  max-width: 120px;
+  height: 4px;
+  background: rgb(var(--fg) / 0.1);
+  transition: background-color 0.4s;
+}
+
+.progress span[data-done='true'] {
+  background: var(--c-research);
+}
+
+.progress em {
+  margin-left: auto;
+  font-size: clamp(12px, 0.8vw, 16px);
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-58);
+}
+
+/* Short screens (720p projectors): drop the agenda's descriptions and tighten spacing. */
+@media (max-height: 820px) {
+  .agenda em {
+    display: none;
+  }
+  .text {
+    gap: 1.6vh;
+  }
+  .body {
+    padding-top: 3vh;
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes across {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}

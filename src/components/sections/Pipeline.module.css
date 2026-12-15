@@ -1,0 +1,669 @@
+.section {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-block: var(--section-pad);
+  border-top: 1px solid var(--rule-5);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.title {
+  font-size: clamp(2.4rem, 5.4vw, 5rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+/* The list and the diagram. Opening a stage gives the list more room. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+/* ---------- Stages list ---------- */
+.stepsWrap {
+  position: relative;
+  padding-left: 20px;
+}
+
+.stepsTrack,
+.stepsBar {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+}
+
+.stepsTrack {
+  background: var(--rule-10);
+}
+
+.stepsBar {
+  background: linear-gradient(180deg, var(--c-research), var(--c-students), var(--c-staff), var(--c-learning));
+  transform-origin: top;
+  animation: grow 1.4s var(--ease-out) both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step {
+  position: relative;
+  padding: 10px 0;
+  transition: color 0.5s;
+}
+
+.step::before {
+  content: '';
+  position: absolute;
+  left: -21px;
+  top: 10px;
+  height: 22px;
+  width: 3px;
+  background: var(--c-research);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.5s var(--ease-change);
+}
+
+.step[data-state='active']::before {
+  transform: scaleY(1);
+}
+
+.step[data-state='dim'] {
+  color: var(--ink-30);
+}
+
+.stepHeading {
+  font: inherit;
+}
+
+.stepHead {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+.stepIndex {
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  color: var(--ink-58);
+}
+
+.step[data-state='active'] .stepIndex {
+  color: var(--c-research);
+}
+
+.stepTitle {
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.step[data-state='active'] .stepTitle {
+  color: var(--ink);
+}
+
+.stepArrow {
+  margin-left: auto;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    transform 0.4s var(--ease-out);
+}
+
+.step:hover .stepArrow,
+.step[data-state='active'] .stepArrow {
+  opacity: 1;
+}
+
+.step[data-state='active'] .stepArrow {
+  transform: rotate(90deg);
+  color: var(--c-research);
+}
+
+.stepText,
+.stepDetail {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-72);
+}
+
+.stepText {
+  margin-top: 4px;
+  transition: color 0.4s;
+}
+
+.step[data-state='dim'] .stepText {
+  color: var(--ink-30);
+}
+
+/* The open stage's full story, under the list. */
+.stagePanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 8px;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.6s var(--ease-change),
+    opacity 0.4s;
+}
+
+.stagePanel[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.stagePanel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.stagePanelInner {
+  padding-top: 18px;
+  border-top: 1px solid var(--rule-10);
+  animation: panelIn 0.5s var(--ease-change) both;
+}
+
+.stagePanelLabel {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-research);
+}
+
+.stepDetail {
+  padding-top: 10px;
+}
+
+.stepPoints {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+}
+
+.stepPoints li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-85);
+}
+
+.stepPoints svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--c-research);
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- Diagram ---------- */
+.diagram {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--rule-10);
+  container-type: inline-size;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgb(var(--fg) / 0.03), transparent 70%);
+  pointer-events: none;
+}
+
+.diagramHead {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+}
+
+.diagramTitle {
+  font-size: 25px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.diagramTitle span {
+  color: var(--ink-58);
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-58);
+}
+
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend i {
+  width: 6px;
+  height: 6px;
+  background: var(--c-research);
+}
+
+.legend i[data-plane='control'] {
+  background: var(--c-learning);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-72);
+  background: var(--bg);
+  border: 1px solid var(--rule-10);
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.back:hover {
+  color: var(--ink);
+  border-color: var(--rule-40);
+}
+
+
+/* Overview boxes */
+.planes {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 16px;
+  transition: padding 0.6s var(--ease-change);
+}
+
+.controlRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 140px;
+  transition:
+    max-height 0.6s var(--ease-change),
+    opacity 0.4s;
+}
+
+.bridge {
+  height: 24px;
+  margin-inline: 16.66%;
+  border-inline: 1px dashed var(--rule-20);
+  transition:
+    height 0.6s var(--ease-change),
+    opacity 0.4s;
+}
+
+.dataRow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.connector {
+  position: relative;
+  align-self: center;
+  width: 1px;
+  height: 14px;
+  overflow: hidden;
+  background: var(--rule-20);
+}
+
+.connector::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, var(--c-research), transparent);
+  animation: travelY 2.4s linear infinite;
+}
+
+.node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--rule-10);
+  transition:
+    border-color 0.4s,
+    background-color 0.4s,
+    padding 0.6s var(--ease-change),
+    opacity 0.4s;
+}
+
+.node[data-plane='control'] {
+  border-style: dashed;
+}
+
+.node[data-active='true'] {
+  background: color-mix(in srgb, var(--c-research) 10%, var(--bg));
+  border-color: var(--c-research);
+}
+
+.node[data-plane='control'][data-active='true'] {
+  background: color-mix(in srgb, var(--c-learning) 10%, var(--bg));
+  border-color: var(--c-learning);
+}
+
+.node[data-dim='true'] {
+  opacity: 0.45;
+}
+
+.nodeMarker {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  background: var(--c-research);
+}
+
+.node[data-plane='control'] .nodeMarker {
+  background: var(--c-learning);
+}
+
+.nodeTitle {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.nodeDetail {
+  max-height: 30px;
+  overflow: hidden;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-58);
+  transition:
+    max-height 0.5s,
+    opacity 0.4s;
+}
+
+/* Detail mode: the overview shrinks to a strip of titles above the stage diagram. */
+.diagram[data-mode='detail'] .controlRow {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.diagram[data-mode='detail'] .bridge {
+  height: 0;
+  opacity: 0;
+}
+
+.diagram[data-mode='detail'] .node {
+  padding: 7px 10px;
+}
+
+.diagram[data-mode='detail'] .nodeDetail {
+  max-height: 0;
+  opacity: 0;
+}
+
+.diagram[data-mode='detail'] .nodeMarker {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.detail {
+  position: relative;
+  z-index: 2;
+  padding: 0 16px;
+}
+
+.diagram[data-mode='detail'] .detail {
+  margin-top: 4px;
+  padding: 20px 16px;
+  border-top: 1px solid var(--rule-10);
+}
+
+.readout {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding: 16px;
+  border-top: 1px solid var(--rule-10);
+}
+
+.diagram[data-mode='detail'] .hint {
+  visibility: hidden;
+}
+
+.hint {
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-58);
+}
+
+.hintPointer {
+  display: none;
+}
+
+.ticks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ticks span {
+  width: 16px;
+  height: 2px;
+  background: rgb(var(--fg) / 0.15);
+  transition:
+    width 0.5s,
+    background-color 0.5s;
+}
+
+.ticks span[data-active='true'] {
+  width: 32px;
+  background: var(--c-research);
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes travelY {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes travelX {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (hover: hover) {
+  .hintPointer {
+    display: inline;
+  }
+  .hintTouch {
+    display: none;
+  }
+  .node:hover {
+    border-color: var(--rule-40);
+  }
+}
+
+@media (min-width: 768px) {
+  .section {
+    gap: 56px;
+  }
+  .heading {
+    gap: 12px;
+  }
+  .diagram {
+    min-height: 560px;
+  }
+  .diagramHead {
+    padding: 28px 32px 20px;
+  }
+  .planes {
+    padding: 24px 32px;
+  }
+  .diagram[data-mode='detail'] .planes {
+    padding: 0 32px 12px;
+  }
+  .controlRow {
+    gap: 14px;
+    margin-inline: 8%;
+  }
+  .bridge {
+    height: 40px;
+    margin-inline: calc(8% + 16.66%);
+  }
+  .dataRow {
+    flex-direction: row;
+    align-items: center;
+  }
+  .dataRow .node {
+    flex: 1;
+    padding: 14px;
+  }
+  .diagram[data-mode='detail'] .dataRow .node {
+    padding: 8px 10px;
+  }
+  .connector {
+    flex: 0 0 20px;
+    width: auto;
+    height: 1px;
+  }
+  .connector::after {
+    background: linear-gradient(90deg, transparent, var(--c-research), transparent);
+    animation-name: travelX;
+  }
+  .detail,
+  .diagram[data-mode='detail'] .detail {
+    padding-inline: 32px;
+  }
+  .readout {
+    padding: 18px 32px 26px;
+    border-top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+    align-items: start;
+    gap: 48px;
+  }
+  .stepsWrap {
+    position: sticky;
+    top: 110px;
+    padding-left: 24px;
+  }
+  .step::before {
+    left: -25px;
+  }
+}
+
+/* The whole stage is a target, not just its title. */
+.step {
+  cursor: var(--cursor-pointer);
+}
+
+/* Presentation toolbar */
+.toolbar {
+  display: none;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.present {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--on-ink);
+  background: var(--ink);
+  transition: background-color 0.3s;
+}
+
+.present:hover {
+  background: #2b2b2b;
+}
+
+.present svg {
+  color: var(--c-research);
+}
+
+.toolbarHint {
+  font-size: 14px;
+  color: var(--ink-58);
+}
+
+@media (min-width: 768px) {
+  .toolbar {
+    display: flex;
+  }
+}
