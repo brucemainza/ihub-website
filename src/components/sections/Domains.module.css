@@ -34,7 +34,6 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  will-change: transform;
 }
 
 /* Pinned rail (desktop, set by CapabilityRail) */
@@ -56,6 +55,7 @@
 }
 
 .pin[data-pinned='true'] .track {
+  will-change: transform;
   flex-direction: row;
   gap: 20px;
 }
@@ -274,6 +274,10 @@
       animation-range: cover 0% cover 100%;
     }
     .card .solid {
+      clip-path: none;
+      animation: none;
+    }
+    .card .solid {
       transition: none;
       animation: reveal linear both;
       animation-timeline: view();
@@ -343,8 +347,7 @@
 
 @media (min-width: 1024px) {
   .card {
-    width: 58vw;
-    max-width: 860px;
+    width: var(--card-w);
   }
   .pin[data-pinned='true'] .card {
     height: 54vh;
@@ -363,5 +366,29 @@
   }
   .bigNumber {
     right: 40px;
+  }
+}
+
+/* Wide screens: the rail is padded so the first and last cards can sit in the centre. */
+@media (min-width: 1024px) {
+  .pin {
+    --card-w: min(58vw, 860px);
+  }
+  .pin[data-pinned='true'] .track {
+    max-width: none;
+    padding-inline: calc((100vw - var(--card-w)) / 2);
+  }
+}
+
+@media (max-width: 1023px) {
+  .card .solid {
+    clip-path: none;
+  }
+}
+
+/* Phones: looser lines in the large section titles. */
+@media (max-width: 767px) {
+  .title {
+    line-height: 1.02;
   }
 }

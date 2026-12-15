@@ -33,7 +33,8 @@ export default function Manifesto({ content }: { content: ManifestoContent }) {
     [content.lines.length],
   );
 
-  useScrollProgress(section, paint);
+  // Phones get a lighter CSS reveal instead (see Manifesto.module.css), so no scroll work there.
+  useScrollProgress(section, paint, '(min-width: 768px)');
 
   const sentence = content.lines.map((words) => words.map((w) => w.text).join(' ')).join(' ');
 

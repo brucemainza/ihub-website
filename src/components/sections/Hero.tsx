@@ -33,6 +33,9 @@ export default function Hero({ content }: { content: HeroContent }) {
         <div className={styles.footer}>
           <OutlineButton link={content.action} />
         </div>
+        <div className={styles.compact}>
+          <Dashboard spec={content.dashboard} variant="compact" />
+        </div>
       </div>
     </section>
   );

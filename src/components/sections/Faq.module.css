@@ -98,3 +98,10 @@
     align-self: start;
   }
 }
+
+/* Phones: looser lines in the large section titles. */
+@media (max-width: 767px) {
+  .title {
+    line-height: 1.02;
+  }
+}

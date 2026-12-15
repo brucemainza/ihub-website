@@ -5,8 +5,8 @@ import styles from './Dashboard.module.css';
 
 interface DashboardProps {
   spec: DashboardSpec;
-  /** `hero` is the tilted panel on the home page; `page` sits flat inside a domain page. */
-  variant?: 'hero' | 'page';
+  /** `hero`: the tilted panel on wide screens; `compact`: figures and one chart, for phones; `page`: flat, in a domain page. */
+  variant?: 'hero' | 'compact' | 'page';
   className?: string;
 }
 

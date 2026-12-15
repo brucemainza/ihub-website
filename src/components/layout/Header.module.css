@@ -289,3 +289,15 @@ button.navLink {
     gap: 32px;
   }
 }
+
+/* Phones and tablets: a solid bar instead of live blur, which is costly to redraw while scrolling. */
+@media (max-width: 1023px), (hover: none) {
+  .bar[data-scrolled='true'] {
+    background: rgb(var(--surface) / 0.97);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .panel {
+    backdrop-filter: none;
+  }
+}

@@ -34,9 +34,6 @@ export default function DomainCard({ domain, index }: DomainCardProps) {
               {number}
             </span>
             <DataIcon name={domainIcon(domain)} size={14} className={styles.cardIcon} />
-            <span className="status" data-status={domain.status}>
-              {domain.status}
-            </span>
           </span>
           <ul className={styles.tags} aria-label="Includes">
             {domain.tags.map((tag) => (

@@ -6,18 +6,21 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "npx serve@14.2.4 out",
+    "start": "node scripts/serve.mjs",
+    "present": "next build && node scripts/serve.mjs",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "simple-icons": "16.41.0"
   },
   "devDependencies": {
     "@types/node": "22.20.8",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "qrcode": "1.5.4",
     "typescript": "5.9.3"
   },
   "engines": {

@@ -124,3 +124,35 @@
     display: block;
   }
 }
+
+/* Phones and tablets: the hero grows to fit a compact dashboard under the button. */
+.compact {
+  margin-top: 40px;
+}
+
+@media (max-width: 1099px) {
+  .hero {
+    height: auto;
+    min-height: 100svh;
+    padding: 120px 0 56px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .compact {
+    display: none;
+  }
+}
+
+/* Phones: a little more air around the title and the dashboard. */
+@media (max-width: 767px) {
+  .title {
+    line-height: 0.92;
+  }
+  .compact {
+    margin-top: 56px;
+  }
+  .hero {
+    padding-bottom: 88px;
+  }
+}

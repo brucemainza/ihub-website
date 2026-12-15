@@ -1,7 +1,8 @@
+import { Fragment } from 'react';
 import BrandMark from '@/components/ui/BrandMark';
 import ArrowIcon from '@/components/ui/ArrowIcon';
 import SmartLink from '@/components/ui/SmartLink';
-import type { FooterContent, InvitationContent, NavLink } from '@/types/content';
+import type { FooterContent, InvitationContent, NavLink, Word } from '@/types/content';
 import BackToTop from './BackToTop';
 import styles from './Footer.module.css';
 
@@ -10,7 +11,7 @@ interface FooterProps {
   content: FooterContent;
 }
 
-/** A link whose label rolls up to a brighter copy on hover. */
+/** A link whose label rolls up to a darker copy on hover. Phones show the text alone. */
 function RollLink({ link }: { link: NavLink }) {
   return (
     <SmartLink href={link.href} className={styles.rollLink}>
@@ -25,14 +26,43 @@ function RollLink({ link }: { link: NavLink }) {
   );
 }
 
+/** The words of one line; marked words are set bold in the domain colours. */
+function Words({ words }: { words: Word[] }) {
+  return words.map((word, i) => (
+    <Fragment key={i}>
+      {i > 0 && ' '}
+      <span className={word.strong ? styles.accent : undefined}>{word.text}</span>
+    </Fragment>
+  ));
+}
+
+/**
+ * One line of the closing slogan: an outline, and a solid copy that fills in from the left
+ * as the line scrolls into view (pure CSS). Phones get a simple rise instead.
+ */
+function RevealLine({ words, index }: { words: Word[]; index: number }) {
+  return (
+    <span className={styles.reveal} data-line={index} aria-hidden="true">
+      <span className={styles.revealGhost}>
+        <Words words={words} />
+      </span>
+      <span className={styles.revealFill}>
+        <Words words={words} />
+      </span>
+    </span>
+  );
+}
+
 export default function Footer({ invitation, content }: FooterProps) {
   return (
     <footer className={styles.footer}>
       <section id="access" className={styles.invitation} aria-labelledby="invitation-title">
         <div className={styles.composition}>
           <h2 id="invitation-title" className={styles.invitationTitle}>
-            <span>{invitation.titleThin}</span>
-            <span>{invitation.titleBold}</span>
+            <span className="sr-only">{invitation.title.map((words) => words.map((w) => w.text).join(' ')).join(' ')}</span>
+            {invitation.title.map((words, i) => (
+              <RevealLine key={i} words={words} index={i} />
+            ))}
           </h2>
           <div className={styles.action}>
             <p className={styles.description}>{invitation.description}</p>
@@ -50,11 +80,10 @@ export default function Footer({ invitation, content }: FooterProps) {
         </div>
       </section>
 
-      <div className={styles.lower}>
-        <div className={`container ${styles.grid}`}>
-          {content.columns.map((column) => (
-            <div key={column.label} className={styles.column}>
-              <span className="label">{column.label}</span>
+      <div className={`container ${styles.lower}`}>
+        <div className={styles.grid}>
+          {content.columns.map((column, i) => (
+            <nav key={i} className={styles.column} aria-label={column.name}>
               <ul className={styles.links}>
                 {column.links.map((link) => (
                   <li key={link.label}>
@@ -62,27 +91,29 @@ export default function Footer({ invitation, content }: FooterProps) {
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
 
           <div className={`${styles.column} ${styles.brandColumn}`}>
-            <span className="label">{content.brandLabel}</span>
             <BrandMark />
             <p className={styles.tagline}>
               {content.taglineThin} <strong>{content.taglineBold}</strong>
             </p>
             <p className={styles.about}>{content.about}</p>
           </div>
+        </div>
 
-          <div className={`${styles.column} ${styles.recordColumn}`}>
-            <span className="label">{content.recordLabel}</span>
-            <ul className={styles.record}>
-              <li>{content.copyright}</li>
-              <li>
-                <BackToTop className={styles.top} />
-              </li>
-            </ul>
-          </div>
+        <div className={styles.record}>
+          <p className={styles.copyright}>
+            {/* Each name stays whole; the line may break only between names. */}
+            {content.copyright.split(' · ').map((part, i) => (
+              <Fragment key={part}>
+                {i > 0 && ' · '}
+                <span>{part}</span>
+              </Fragment>
+            ))}
+          </p>
+          <BackToTop className={styles.top} />
         </div>
       </div>
     </footer>

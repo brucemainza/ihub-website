@@ -667,3 +667,78 @@
     display: flex;
   }
 }
+
+/* Phones: the four stages as plain cards; the explorer and its diagrams stay on larger screens. */
+.mobileStages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mobileStage {
+  position: relative;
+  padding: 22px 20px 22px 22px;
+  background: var(--bg);
+  border: 1px solid var(--rule-10);
+  border-left: 3px solid var(--c-research);
+}
+
+.mobileStage:nth-child(2) {
+  border-left-color: var(--c-students);
+}
+
+.mobileStage:nth-child(3) {
+  border-left-color: var(--c-staff);
+}
+
+.mobileStage:nth-child(4) {
+  border-left-color: var(--c-learning);
+}
+
+.mobileIndex {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--ink-58);
+}
+
+.mobileTitle {
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.mobileDetail {
+  margin-top: 10px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-72);
+}
+
+.explorerWrap {
+  display: none;
+}
+
+@supports (animation-timeline: view()) {
+  .mobileStage {
+    animation: stageIn linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+
+@keyframes stageIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (min-width: 768px) {
+  .mobileStages {
+    display: none;
+  }
+  .explorerWrap {
+    display: block;
+  }
+}

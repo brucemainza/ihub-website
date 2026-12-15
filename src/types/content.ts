@@ -222,6 +222,54 @@ export interface PipelineContent {
   stages: PipelineStages;
 }
 
+/* ---------- Architecture ---------- */
+
+/** A box in the architecture diagram. */
+export interface ArchBox {
+  name: string;
+  detail: string;
+  icon: string;
+}
+
+/** One technology layer: what it does and what it is built with. */
+export interface StackLayer {
+  name: string;
+  purpose: string;
+  icon: string;
+  colour: DomainColour;
+  /** Each tool, with the Simple Icons slug of its official logo when it has one. */
+  tools: { name: string; icon?: string }[];
+}
+
+/** One step of the delivery flow, from change to running server. */
+export interface DeliveryStep {
+  name: string;
+  detail: string;
+  checks?: string[];
+}
+
+/** One ring of the security diagram, outermost first. */
+export interface SecurityRing {
+  name: string;
+  controls: string[];
+}
+
+export interface ArchitectureContent {
+  titleThin: string;
+  titleBold: string;
+  intro: string;
+  system: {
+    title: string;
+    sources: ArchBox[];
+    pipeline: { title: string; boxes: ArchBox[] };
+    server: { title: string; edge: ArchBox; apps: ArchBox[]; stores: ArchBox[]; jobs: ArchBox[] };
+    people: ArchBox;
+  };
+  stack: { title: string; layers: StackLayer[] };
+  delivery: { title: string; intro: string; steps: DeliveryStep[]; data: DeliveryStep[]; facts: { value: string; label: string }[] };
+  security: { title: string; intro: string; rings: SecurityRing[] };
+}
+
 export interface DomainsContent {
   label: string;
   titleThin: string;
@@ -251,23 +299,22 @@ export interface FaqContent {
 }
 
 export interface InvitationContent {
-  titleThin: string;
-  titleBold: string;
+  /** The slogan, one array of words per line; `strong` words are set bold in the domain colours. */
+  title: Word[][];
   description: string;
   action: NavLink;
 }
 
 export interface FooterColumn {
-  label: string;
+  /** Names the column for screen readers; it is not shown. */
+  name: string;
   links: NavLink[];
 }
 
 export interface FooterContent {
   columns: FooterColumn[];
-  brandLabel: string;
   taglineThin: string;
   taglineBold: string;
   about: string;
-  recordLabel: string;
   copyright: string;
 }

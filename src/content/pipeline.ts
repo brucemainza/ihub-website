@@ -6,7 +6,7 @@
 import type { PipelineContent } from '@/types/content';
 
 export const pipeline: PipelineContent = {
-  label: '01 / System Architecture',
+  label: 'How data flows',
   title: 'The Pipeline.',
   steps: [
     {

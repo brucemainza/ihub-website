@@ -4,6 +4,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100svh;
+  background: var(--bg);
   border-top: 1px solid var(--rule-10);
 }
 
@@ -36,20 +37,86 @@
   padding: 56px 16px 96px;
 }
 
+/* The slogan: an outline that fills in from the left as it scrolls into view, like the
+   statement at the top of the page. --reveal is where the fill has reached. */
+@property --reveal {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 112%;
+}
+
 .invitationTitle {
   font-size: clamp(2.1rem, 6.1vw, 5.75rem);
-  font-weight: 300;
   line-height: 1.05;
   letter-spacing: -0.035em;
 }
 
-.invitationTitle > span {
+.reveal {
+  position: relative;
   display: block;
 }
 
-.invitationTitle > span + span {
+.reveal + .reveal {
   margin-top: 5px;
-  font-weight: 500;
+}
+
+.reveal {
+  font-weight: 200;
+}
+
+/* "Excel" and "data": bold, in the domain colours, with the colours slowly flowing. */
+.accent {
+  font-weight: 700;
+}
+
+.revealFill .accent {
+  background: var(--spectrum);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: flow 8s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.revealGhost {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(var(--fg) / 0.28);
+}
+
+.revealFill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: var(--ink);
+  -webkit-mask-image: linear-gradient(100deg, #000 var(--reveal), transparent calc(var(--reveal) + 9%));
+  mask-image: linear-gradient(100deg, #000 var(--reveal), transparent calc(var(--reveal) + 9%));
+}
+
+@supports (animation-timeline: view()) {
+  .revealFill {
+    animation: fillIn linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 45%;
+  }
+  .reveal[data-line='1'] .revealFill {
+    animation-range: entry 45% cover 55%;
+  }
+}
+
+@keyframes fillIn {
+  from {
+    --reveal: -12%;
+  }
+  to {
+    --reveal: 112%;
+  }
 }
 
 .action {
@@ -141,58 +208,47 @@
   }
 }
 
-/* Lower footer */
+/* Lower footer: white, with plain dividers between columns and no labels. */
 .lower {
   position: relative;
-  background: rgb(var(--fg) / 0.02);
 }
 
 .grid {
-  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-}
-
-.grid::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: var(--gutter);
-  right: var(--gutter);
-  height: 1px;
-  background: var(--rule-10);
+  border-top: 1px solid var(--rule-10);
 }
 
 .column {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding-block: 20px;
+  padding-block: 28px;
   border-bottom: 1px solid var(--rule-10);
 }
 
 .links {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
+/* Links in the same slim type as the description. */
 .rollLink {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   overflow: hidden;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: var(--slim);
+  letter-spacing: -0.005em;
 }
 
 .roll {
   position: relative;
   display: block;
   overflow: hidden;
-  line-height: 1;
+  line-height: 1.25;
 }
 
 .rollBase,
@@ -202,16 +258,18 @@
 }
 
 .rollBase {
-  color: var(--ink-58);
+  color: var(--ink-72);
 }
 
 .rollHover {
   position: absolute;
   inset: 0;
+  color: var(--ink);
   transform: translateY(100%);
 }
 
 .rollIcon {
+  display: none;
   color: var(--ink-58);
 }
 
@@ -224,7 +282,7 @@
 }
 
 .tagline {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 300;
   line-height: 1.375;
   letter-spacing: -0.02em;
@@ -237,34 +295,76 @@
 }
 
 .about {
-  max-width: 24rem;
-  font-size: 14px;
-  line-height: 1.625;
+  max-width: 26rem;
+  font-size: 15px;
+  line-height: 1.65;
   color: var(--ink-58);
 }
 
+/* Bottom bar: the record line and the way back to the top; centred on phones. */
 .record {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 14px;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  padding: 28px 0 36px;
+  text-align: center;
+}
+
+.copyright {
+  text-wrap: balance;
+  font-size: 14px;
+  font-weight: var(--slim);
+  line-height: 1.6;
   color: var(--ink-58);
+}
+
+.copyright span {
+  white-space: nowrap;
 }
 
 .top {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  letter-spacing: 0.2em;
+  font-size: 13px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  color: var(--ink-58);
   transition: color 0.3s;
 }
 
 .top:hover {
   color: var(--ink);
+}
+
+/* Phones: the slogan rises into place instead of filling (no per-frame mask painting). */
+@media (max-width: 767px) {
+  .revealGhost {
+    display: none;
+  }
+  .revealFill {
+    position: static;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  @supports (animation-timeline: view()) {
+    .revealFill {
+      animation: riseIn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .reveal[data-line='1'] .revealFill {
+      animation-range: entry 10% entry 100%;
+    }
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
 }
 
 @media (min-width: 768px) {
@@ -279,15 +379,11 @@
   .action {
     justify-self: end;
   }
-  .links {
-    gap: 14px;
-  }
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .column {
-    gap: 20px;
-    padding-block: 32px;
+    padding-block: 36px;
   }
   .column:nth-child(odd) {
     padding-right: 32px;
@@ -296,12 +392,18 @@
   .column:nth-child(even) {
     padding-left: 32px;
   }
-  .brandColumn,
-  .recordColumn {
-    border-bottom: 0;
+  .column.brandColumn {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    border-right: 0;
   }
-  .tagline {
-    font-size: 24px;
+  .rollIcon {
+    display: inline;
+  }
+  .record {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
   }
 }
 
@@ -322,20 +424,35 @@
     --action-size: 74px;
   }
   .grid {
-    grid-template-columns: 3fr 2fr 4fr 3fr;
+    grid-template-columns: 3fr 2fr 4fr;
   }
-  .column {
-    padding-block: 40px;
-    border-bottom: 0;
-  }
-  .column:nth-child(n) {
-    padding-inline: 32px;
+  .column,
+  .column:nth-child(odd),
+  .column:nth-child(even) {
+    padding: 44px 32px;
     border-right: 1px solid var(--rule-10);
+    border-bottom: 0;
   }
   .column:first-child {
     padding-left: 0;
   }
-  .column:last-child {
+  .column.brandColumn {
+    grid-column: auto;
+    padding-right: 0;
     border-right: 0;
+  }
+  .record {
+    border-top: 1px solid var(--rule-10);
+  }
+}
+
+/* Phones: looser slogan lines, and the colours held still to save repaints. */
+@media (max-width: 767px) {
+  .invitationTitle {
+    line-height: 1.15;
+  }
+  .revealFill .accent {
+    animation: none;
+    background-size: 100% 100%;
   }
 }

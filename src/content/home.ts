@@ -156,33 +156,31 @@ export const faq: FaqContent = {
 };
 
 export const invitation: InvitationContent = {
-  titleThin: 'Bring the questions.',
-  titleBold: 'Let’s find the evidence.',
-  description: 'Research, student, staff and learning analytics for Zambian universities. Ask for a demo of IDA.',
+  title: [line('*Excel* with the *data*'), line('you already have.')],
+  description: 'Turn your data into an edge. See IDA in action.',
   action: { ...demoAction, label: 'Request a demo' },
 };
 
 export const footer: FooterContent = {
   columns: [
     {
-      label: '01 / Domains',
+      name: 'Domains',
       links: domains.map((domain) => ({ label: domain.name, href: `/${domain.slug}` })),
     },
     {
-      label: '02 / Platform',
+      name: 'Platform',
       links: [
         { label: 'Pipeline', href: '/#pipeline' },
+        { label: 'Architecture', href: '/#architecture' },
         { label: 'Systems', href: '/#systems' },
         { label: 'Questions', href: '/#faq' },
         { label: 'GitHub', href: siteConfig.repositoryUrl, external: true },
       ],
     },
   ],
-  brandLabel: '03 / IDA',
   taglineThin: 'Institutional',
   taglineBold: 'Intelligence.',
   about:
     'A data analytics platform for Zambian universities, built at the University of Zambia. It connects research, student, staff and learning data into one trusted picture of the institution.',
-  recordLabel: '04 / Record',
-  copyright: `© ${new Date().getFullYear()} iHub Dynamic Analytics · University of Zambia`,
+  copyright: `© ${new Date().getFullYear()} iHub Dynamic Analytics · University of Zambia · Infratel`,
 };

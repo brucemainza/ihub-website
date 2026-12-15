@@ -198,3 +198,28 @@
 .frame[data-variant='hero'] * {
   animation-timeline: auto;
 }
+
+/* Compact (phones and tablets, under the hero): headline figures and the first chart only. */
+.frame[data-variant='compact'] .panel:nth-child(n + 2) {
+  display: none;
+}
+
+.frame[data-variant='compact'] .panel:first-child {
+  grid-column: 1 / -1;
+  border-bottom: 0;
+}
+
+.frame[data-variant='compact'] {
+  animation: compactIn 0.9s var(--ease-out) calc(var(--intro) + 0.55s) both;
+}
+
+.frame[data-variant='compact'] * {
+  animation-timeline: auto;
+}
+
+@keyframes compactIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}

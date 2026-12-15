@@ -10,7 +10,8 @@ Needs Node 20.9 or later. In Windows PowerShell, type `npm.cmd` instead of `npm`
 npm install
 npm run dev      # http://localhost:3000, reloads as you edit
 npm run build    # writes the static site to out/
-npm start        # serves out/ to check the built site
+npm start        # serves out/ on this computer and the local network, with a QR code
+npm run present  # build, then serve for phones on the same Wi-Fi (scan the QR code)
 npm run lint     # type-check
 ```
 
@@ -31,7 +32,7 @@ Copy `.env.example` to `.env.local` and fill it in. On Netlify, set the same nam
 
 | Address | What it is |
 |---|---|
-| `/` | Home: hero, manifesto, pipeline, data domains, connected systems, questions |
+| `/` | Home: hero, statement, data domains, pipeline, architecture and security, connected systems, questions |
 | `/research-analytics`, `/student-analytics`, `/staff-analytics`, `/learning-analytics`, `/institutional-reporting` | One page per data domain, generated from `src/content/domains.ts` |
 
 Each domain carries a lifecycle label, **Live**, **Pilot** or **Roadmap**, so the public site never promises what is not built yet. Update the labels in `src/content/domains.ts` as work lands.
@@ -42,7 +43,7 @@ Each domain carries a lifecycle label, **Live**, **Pilot** or **Roadmap**, so th
 src/
   app/              layout, home, [slug] domain pages, SEO files (sitemap, robots, manifest, social cards, icon), 404
   config/site.ts    names, addresses and SEO defaults
-  content/          every word on the site, as typed data (home.ts, domains.ts, pipeline.ts, navigation.ts)
+  content/          every word on the site, as typed data (home.ts, domains.ts, pipeline.ts, architecture.ts, navigation.ts)
   types/            the shapes of that content
   lib/              seo.ts (metadata, schema.org data), ogCard.tsx (social card drawing)
   hooks/            scroll progress, shared by the animated sections
