@@ -181,6 +181,40 @@ button.navLink {
   transform: scale(0.95);
 }
 
+/* Presentation mode: shown only on wide screens with a mouse, never on phones or tablets. */
+.present {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--rule-20);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition:
+    border-color 0.3s,
+    transform 0.3s;
+}
+
+.present svg {
+  color: var(--c-research);
+}
+
+.present:hover {
+  border-color: var(--ink);
+}
+
+.present:active {
+  transform: scale(0.95);
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .present {
+    display: inline-flex;
+  }
+}
+
 .toggle {
   position: relative;
   width: 44px;

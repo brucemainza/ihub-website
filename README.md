@@ -34,6 +34,7 @@ Copy `.env.example` to `.env.local` and fill it in. On Netlify, set the same nam
 |---|---|
 | `/` | Home: hero, statement, data domains, pipeline, architecture and security, connected systems, questions |
 | `/research-analytics`, `/student-analytics`, `/staff-analytics`, `/learning-analytics`, `/institutional-reporting` | One page per data domain, generated from `src/content/domains.ts` |
+| `/present` | Presentation mode for judging and demos: 21 slides in three parts, one per presenter, with UML-style diagrams. Opened from the **Present** button, which shows only on desktop screens with a mouse; on phones the page shows a short note instead. Not indexed by search engines. Words in `src/content/presentation.ts`. Keys: ← → move, F full screen, N speaker notes, 1 2 3 jump to a part. |
 
 Each domain carries a lifecycle label, **Live**, **Pilot** or **Roadmap**, so the public site never promises what is not built yet. Update the labels in `src/content/domains.ts` as work lands.
 

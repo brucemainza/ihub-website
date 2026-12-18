@@ -112,6 +112,10 @@ export default function Header({ links, action, domains }: HeaderProps) {
         </nav>
 
         <div className={styles.actions}>
+          <a href="/present" className={styles.present} title="Presentation mode (desktop only)">
+            <DataIcon name="steps" size={14} />
+            <span>Present</span>
+          </a>
           <SmartLink href={action.href} className={styles.cta}>
             <span>{action.label}</span>
             <ArrowIcon direction="up-right" size={12} />
