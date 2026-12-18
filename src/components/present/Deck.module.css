@@ -49,6 +49,23 @@
   .deck {
     display: grid;
   }
+  /* The site behind the deck must not scroll or show a scroll bar while presenting. */
+  :global(html):has(.deck),
+  :global(body):has(.deck) {
+    overflow: hidden;
+    scrollbar-width: none;
+  }
+  :global(html):has(.deck)::-webkit-scrollbar {
+    display: none;
+  }
+  /* Nothing inside the deck shows a scroll bar either (Windows draws them on top). */
+  .deck,
+  .deck * {
+    scrollbar-width: none;
+  }
+  .deck ::-webkit-scrollbar {
+    display: none;
+  }
   .mobile {
     display: none;
   }
@@ -258,6 +275,7 @@
 }
 
 .copy {
+  scrollbar-width: none;
   display: flex;
   flex-direction: column;
   justify-content: safe center;
