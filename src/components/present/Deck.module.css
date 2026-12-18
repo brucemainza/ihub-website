@@ -4,7 +4,7 @@
   inset: 0;
   z-index: 3000;
   display: none;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 1fr auto;
   background: var(--bg);
   color: var(--ink);
   outline: none;
@@ -55,9 +55,27 @@
 }
 
 /* ---------- Bar ---------- */
+/* A thin strip along the top edge: hovering it slides the bar down over the slide. */
+.reveal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: 22px;
+}
+
 .bar {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   display: flex;
+  background: var(--bg);
+  transform: translateY(calc(-100% - 4px));
+  transition:
+    transform 0.45s var(--ease-out),
+    box-shadow 0.45s ease;
   align-items: center;
   gap: 2vw;
   padding: 1.2vh 2.4vw;
@@ -183,6 +201,12 @@
   border-color: var(--ink);
 }
 
+.reveal:hover .bar,
+.bar:focus-within {
+  transform: none;
+  box-shadow: 0 18px 40px -28px rgb(var(--fg) / 0.45);
+}
+
 /* ---------- Slide ---------- */
 .body {
   display: grid;
@@ -190,6 +214,28 @@
   gap: 3vw;
   min-height: 0;
   padding: 4vh 2.4vw 3vh;
+  transition:
+    grid-template-columns 0.9s var(--ease-out),
+    gap 0.9s var(--ease-out);
+}
+
+/* Once a building diagram opens, the text slides away and the diagram fills the slide. */
+.body[data-layout][data-expanded='true'] {
+  grid-template-columns: minmax(0, 0fr) minmax(0, 1fr);
+  gap: 0;
+}
+
+/* `filter` and `translate` leave the entrance animation's opacity and transform alone. */
+.body[data-expanded='true'] .copy {
+  filter: opacity(0);
+  translate: -6vw 0;
+  pointer-events: none;
+}
+
+.body .copy {
+  transition:
+    filter 0.5s ease,
+    translate 0.8s var(--ease-out);
 }
 
 .body[data-layout='wide'] {
@@ -203,6 +249,8 @@
 
 .body[data-layout='centre'] {
   grid-template-columns: 1fr;
+  align-content: start;
+  padding-top: 7vh;
   grid-template-rows: auto 1fr;
   justify-items: center;
   gap: 4vh;
@@ -217,6 +265,12 @@
   min-height: 0;
   overflow-y: auto;
   animation: rise 0.7s var(--ease-change) both;
+}
+
+.body[data-hero='true'] {
+  grid-template-rows: auto auto;
+  align-content: center;
+  padding-top: 4vh;
 }
 
 .body[data-layout='centre'] .copy {
@@ -329,6 +383,41 @@
   padding-top: 0;
 }
 
+/* ---------- Hero title (as on the home page) ---------- */
+.hero {
+  font-size: clamp(64px, 8vw, 168px);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.heroLine {
+  display: block;
+  animation: heroRise 1.2s var(--ease-out) both;
+}
+
+.heroThin {
+  font-weight: 100;
+  animation-delay: 0.15s;
+}
+
+.heroBold {
+  font-weight: 700;
+  animation-delay: 0.27s;
+}
+
+@keyframes heroRise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
 /* ---------- Notes ---------- */
 .notes {
   position: absolute;
@@ -377,6 +466,23 @@
 }
 
 .track button[data-done='true'] {
+  background: var(--p);
+}
+
+.steps {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.steps i {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--p);
+  border-radius: 50%;
+  transition: background-color 0.3s;
+}
+
+.steps i[data-on='true'] {
   background: var(--p);
 }
 

@@ -2,7 +2,7 @@ import type { DiagramEdge, DiagramKind, DiagramNode, DiagramSpec, Side } from '@
 import styles from './UmlDiagram.module.css';
 
 /** The colour of each diagram kind, from the site's design tokens. */
-const COLOUR: Record<DiagramKind, string> = {
+export const COLOUR: Record<DiagramKind, string> = {
   research: 'var(--c-research)',
   students: 'var(--c-students)',
   staff: 'var(--c-staff)',

@@ -2,8 +2,6 @@
 .rise,
 .stat,
 .chips li,
-.questions li,
-.questions p,
 .domains li,
 .systems section,
 .transforms li,
@@ -50,40 +48,53 @@
   color: var(--c);
 }
 
-/* ---------- Questions ---------- */
+/* ---------- Questions: one drops in per step, in large type ---------- */
 .questions {
   display: flex;
   flex-direction: column;
-  gap: 4vh;
-  width: min(1100px, 70vw);
+  gap: 3.4vh;
+  width: min(1500px, 88vw);
 }
 
 .questions ol {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--rule-10);
 }
 
 .questions li {
   display: flex;
   align-items: baseline;
   gap: 1.6vw;
-  padding: 2.4vh 0;
+  padding: 2vh 0;
   border-bottom: 1px solid var(--rule-10);
-  font-size: clamp(22px, 2.1vw, 46px);
+  font-size: clamp(30px, 3.5vw, 84px);
   font-weight: 300;
-  letter-spacing: -0.02em;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   text-align: left;
+  animation: drop 0.8s var(--ease-out) both;
 }
 
 .questions li span {
-  font-size: 0.5em;
+  flex-shrink: 0;
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--c);
 }
 
 .questions p {
-  font-size: clamp(16px, 1.3vw, 28px);
+  font-size: clamp(18px, 1.6vw, 36px);
+  font-weight: 400;
   color: var(--ink-72);
+  animation: rise 0.7s var(--ease-change) both;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
 }
 
 /* ---------- 22 of 28 ---------- */

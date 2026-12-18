@@ -11,6 +11,7 @@ import { domains } from '@/content/domains';
 import { systems } from '@/content/home';
 import type { DiagramSpec, SlideVisual, StatItem } from '@/types/presentation';
 import styles from './Visuals.module.css';
+import ScatterDiagram from './ScatterDiagram';
 import UmlDiagram from './UmlDiagram';
 
 const colour = (name?: string) => ({ '--c': name ? `var(--c-${name})` : 'var(--ink)' }) as React.CSSProperties;
@@ -63,9 +64,6 @@ function Stats({ items, note }: { items: StatItem[]; note?: string }) {
 function Title() {
   return (
     <div className={styles.title}>
-      <div className={styles.titleMark}>
-        <BrandMark />
-      </div>
       <ul className={styles.chips}>
         {domains.map((domain, i) => (
           <li key={domain.slug} style={{ ...colour(domain.colour), ...delay(i, 0.1, 0.4) }}>
@@ -78,18 +76,19 @@ function Title() {
   );
 }
 
-function Questions({ items, answer }: { items: string[]; answer: string }) {
+/** One question drops in on each press of Next; the answer comes last. */
+function Questions({ items, answer, step }: { items: string[]; answer: string; step: number }) {
   return (
     <div className={styles.questions}>
       <ol>
-        {items.map((item, i) => (
-          <li key={item} style={{ ...colour(domains[i]?.colour), ...delay(i, 0.35, 0.3) }}>
+        {items.slice(0, step).map((item, i) => (
+          <li key={item} style={colour(domains[i]?.colour)}>
             <span>{String(i + 1).padStart(2, '0')}</span>
             {item}
           </li>
         ))}
       </ol>
-      <p style={delay(items.length, 0.35, 0.3)}>{answer}</p>
+      {step > items.length && <p>{answer}</p>}
     </div>
   );
 }
@@ -323,14 +322,16 @@ function Close() {
 }
 
 /** Draws a slide's visual from its description. */
-export default function Visual({ visual }: { visual: SlideVisual }) {
+export default function Visual({ visual, step = 0 }: { visual: SlideVisual; step?: number }) {
   switch (visual.type) {
     case 'diagram':
       return <UmlDiagram spec={visual} />;
     case 'title':
       return <Title />;
     case 'questions':
-      return <Questions items={visual.items} answer={visual.answer} />;
+      return <Questions items={visual.items} answer={visual.answer} step={step} />;
+    case 'scatter':
+      return <ScatterDiagram spec={visual} step={step} />;
     case 'dots':
       return <Dots total={visual.total} filled={visual.filled} caption={visual.caption} />;
     case 'domains':

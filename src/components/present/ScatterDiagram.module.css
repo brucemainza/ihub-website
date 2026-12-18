@@ -1,0 +1,50 @@
+/* The scattered-systems picture: closed boxes open into UML package frames, one per step. */
+.title {
+  font-size: 21px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.sub {
+  font-size: 15px;
+  font-weight: 300;
+  fill: var(--ink-72);
+}
+
+.stereotype {
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  fill: var(--ink-58);
+}
+
+.more {
+  font-size: 13px;
+  font-weight: 500;
+  fill: var(--ink-58);
+}
+
+.frameLabel {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.frame {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: open 0.7s var(--ease-out) both;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    animation: none;
+  }
+}

@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ArrowIcon from '@/components/ui/ArrowIcon';
 import BrandMark from '@/components/ui/BrandMark';
+import RotatingWord from '@/components/sections/RotatingWord';
+import { hero } from '@/content/home';
 import type { DeckContent, DeckPart, Slide } from '@/types/presentation';
 import styles from './Deck.module.css';
 import Visual from './Visuals';
@@ -28,11 +30,30 @@ export default function Deck({ deck }: { deck: DeckContent }) {
   );
   const last = slides.length - 1;
   const [index, setIndex] = useState(0);
+  const [step, setStep] = useState(0);
   const [notes, setNotes] = useState(false);
   const [full, setFull] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
-  const go = useCallback((next: number) => setIndex(Math.max(0, Math.min(last, next))), [last]);
+  const go = useCallback(
+    (next: number, atStep = 0) => {
+      setIndex(Math.max(0, Math.min(last, next)));
+      setStep(atStep);
+    },
+    [last],
+  );
+
+  /** Next reveals the slide's next step first; only then does it move to the next slide. */
+  const forward = useCallback(() => {
+    if (step < (slides[index].slide.steps ?? 0)) setStep(step + 1);
+    else if (index < last) go(index + 1);
+  }, [step, index, last, slides, go]);
+
+  /** Previous takes a step back; on a slide's first step it returns to the previous slide, fully built. */
+  const backward = useCallback(() => {
+    if (step > 0) setStep(step - 1);
+    else if (index > 0) go(index - 1, slides[index - 1].slide.steps ?? 0);
+  }, [step, index, slides, go]);
 
   useEffect(() => {
     const fromHash = () => {
@@ -62,8 +83,8 @@ export default function Deck({ deck }: { deck: DeckContent }) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
-      if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(event.key)) go(index + 1);
-      else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(event.key)) go(index - 1);
+      if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(event.key)) forward();
+      else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(event.key)) backward();
       else if (event.key === 'Home') go(0);
       else if (event.key === 'End') go(last);
       else if (event.key === 'f' || event.key === 'F') toggleFull();
@@ -76,10 +97,13 @@ export default function Deck({ deck }: { deck: DeckContent }) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [index, go, last, slides, toggleFull]);
+  }, [forward, backward, go, last, slides, toggleFull]);
 
   const { slide, part, partIndex } = slides[index];
   const centre = slide.layout === 'centre';
+  const steps = slide.steps ?? 0;
+  const expanded = slide.expandAt !== undefined && step >= slide.expandAt;
+  const wide = slide.visual.type === 'diagram' || slide.visual.type === 'scatter';
   const partColour = { '--p': `var(--c-${part.colour})` } as React.CSSProperties;
 
   return (
@@ -95,51 +119,56 @@ export default function Deck({ deck }: { deck: DeckContent }) {
       </div>
 
       <div ref={root} className={styles.deck} style={partColour} tabIndex={-1} aria-roledescription="presentation" aria-label={deck.title}>
-        <header className={styles.bar}>
-          <a href="/" className={styles.brand} aria-label="Leave presentation mode">
-            <BrandMark />
-          </a>
-          <nav className={styles.parts} aria-label="Parts">
-            {deck.parts.map((item, i) => (
-              <button
-                key={item.title}
-                type="button"
-                className={styles.part}
-                aria-current={i === partIndex}
-                style={{ '--p': `var(--c-${item.colour})` } as React.CSSProperties}
-                onClick={() => go(slides.findIndex((s) => s.partIndex === i))}
-              >
-                <span>{pad(i + 1)}</span>
-                {item.title}
-                <em>{item.presenter}</em>
-              </button>
-            ))}
-          </nav>
-          <div className={styles.controls}>
-            <span className={styles.counter}>
-              {pad(index + 1)} / {pad(slides.length)}
-            </span>
-            <button type="button" className={styles.icon} onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous slide">
-              <ArrowIcon direction="left" size={18} />
-            </button>
-            <button type="button" className={styles.icon} onClick={() => go(index + 1)} disabled={index === last} aria-label="Next slide">
-              <ArrowIcon direction="right" size={18} />
-            </button>
-            <button type="button" className={styles.text} onClick={() => setNotes((value) => !value)} aria-pressed={notes}>
-              Notes
-            </button>
-            <button type="button" className={styles.text} onClick={toggleFull} aria-pressed={full}>
-              {full ? 'Exit full screen' : 'Full screen'}
-            </button>
-            <a href="/" className={styles.exit}>
-              Exit
+        {/* The bar stays out of sight while presenting; moving the mouse to the top brings it down. */}
+        <div className={styles.reveal}>
+          <header className={styles.bar}>
+            <a href="/" className={styles.brand} aria-label="Leave presentation mode">
+              <BrandMark />
             </a>
-          </div>
-        </header>
+            <nav className={styles.parts} aria-label="Parts">
+              {deck.parts.map((item, i) => (
+                <button
+                  key={item.title}
+                  type="button"
+                  className={styles.part}
+                  aria-current={i === partIndex}
+                  style={{ '--p': `var(--c-${item.colour})` } as React.CSSProperties}
+                  onClick={() => go(slides.findIndex((s) => s.partIndex === i))}
+                >
+                  <span>{pad(i + 1)}</span>
+                  {item.title}
+                  <em>{item.presenter}</em>
+                </button>
+              ))}
+            </nav>
+            <div className={styles.controls}>
+              <span className={styles.counter}>
+                {pad(index + 1)} / {pad(slides.length)}
+              </span>
+              <button type="button" className={styles.icon} onClick={backward} disabled={index === 0 && step === 0} aria-label="Previous">
+                <ArrowIcon direction="left" size={18} />
+              </button>
+              <button type="button" className={styles.icon} onClick={forward} disabled={index === last && step >= steps} aria-label="Next">
+                <ArrowIcon direction="right" size={18} />
+              </button>
+              <button type="button" className={styles.text} onClick={() => setNotes((value) => !value)} aria-pressed={notes}>
+                Notes
+              </button>
+              <button type="button" className={styles.text} onClick={toggleFull} aria-pressed={full}>
+                {full ? 'Exit full screen' : 'Full screen'}
+              </button>
+              <a href="/" className={styles.exit}>
+                Exit
+              </a>
+            </div>
+          </header>
+        </div>
 
         <main
           className={styles.body}
-          data-layout={centre ? 'centre' : slide.visual.type === 'diagram' ? 'wide' : 'split'}
+          data-layout={centre ? 'centre' : wide ? 'wide' : 'split'}
+          data-expanded={expanded}
+          data-hero={Boolean(slide.hero)}
           key={slide.id}
         >
           <section className={styles.copy}>
@@ -147,9 +176,27 @@ export default function Deck({ deck }: { deck: DeckContent }) {
               {slide.kicker}
               <i>· {part.presenter}</i>
             </span>
-            <h2 className={styles.title}>
-              <span>{slide.titleThin}</span> <strong>{slide.titleBold}</strong>
-            </h2>
+            {slide.hero ? (
+              <>
+                <h2 className="sr-only">
+                  {slide.titleThin} {slide.titleBold}
+                </h2>
+                <div className={styles.hero} aria-hidden="true">
+                  <span className={styles.mask}>
+                    <span className={`${styles.heroLine} ${styles.heroThin}`}>
+                      <RotatingWord words={hero.rotating} />
+                    </span>
+                  </span>
+                  <span className={styles.mask}>
+                    <span className={`${styles.heroLine} ${styles.heroBold}`}>{hero.titleBold}</span>
+                  </span>
+                </div>
+              </>
+            ) : (
+              <h2 className={styles.title}>
+                <span>{slide.titleThin}</span> <strong>{slide.titleBold}</strong>
+              </h2>
+            )}
             {slide.lead && <p className={styles.lead}>{slide.lead}</p>}
             {slide.points && (
               <ul className={styles.points}>
@@ -174,7 +221,7 @@ export default function Deck({ deck }: { deck: DeckContent }) {
             )}
           </section>
           <section className={styles.visual} aria-label="Slide visual">
-            <Visual visual={slide.visual} />
+            <Visual visual={slide.visual} step={step} />
           </section>
         </main>
 
@@ -198,7 +245,14 @@ export default function Deck({ deck }: { deck: DeckContent }) {
               />
             ))}
           </div>
-          <em>← → move · F full screen · N notes · 1 2 3 parts</em>
+          {steps > 0 && (
+            <span className={styles.steps} aria-label={`Step ${step} of ${steps}`}>
+              {Array.from({ length: steps }, (_, i) => (
+                <i key={i} data-on={i < step} />
+              ))}
+            </span>
+          )}
+          <em>← → move · F full screen · N notes · 1 2 3 parts · top edge for menu</em>
         </footer>
       </div>
     </>

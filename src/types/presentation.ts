@@ -68,6 +68,37 @@ export interface DiagramSpec {
   divider?: { y: number; label: string };
 }
 
+/** A group of systems drawn as one box that opens, on a key press, into a frame of its parts. */
+export interface ScatterCluster {
+  id: string;
+  title: string;
+  /** Shown on the closed box, e.g. "4 research systems". */
+  sub: string;
+  stereotype?: string;
+  kind: DiagramKind;
+  /** The area the open frame fills, on the diagram's grid. */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** The step on which the box opens. */
+  opensAt: number;
+  /** Columns of parts inside the open frame. */
+  columns: number;
+  parts: { title: string; sub?: string; kind?: DiagramKind }[];
+}
+
+/** The scattered-systems picture: clusters that open one by one, linked by hand-made copies. */
+export interface ScatterSpec {
+  type: 'scatter';
+  width: number;
+  height: number;
+  clusters: ScatterCluster[];
+  /** The cluster every other one is copied into by hand. */
+  target: string;
+  legend?: { kind: DiagramKind; label: string; dashed?: boolean }[];
+}
+
 export interface StatItem {
   value: string;
   label: string;
@@ -86,6 +117,7 @@ export type SlideVisual =
   | DiagramSpec
   | { type: 'title' }
   | { type: 'questions'; items: string[]; answer: string }
+  | ScatterSpec
   | { type: 'dots'; total: number; filled: number; caption: string }
   | { type: 'domains' }
   | { type: 'demo' }
@@ -110,6 +142,15 @@ export interface Slide {
   /** `split`: text left, visual right. `centre`: one column for openings and endings. */
   layout?: 'split' | 'centre';
   visual: SlideVisual;
+  /**
+   * Builds on the slide: each press of Next reveals one more step before moving on, and the
+   * visual is drawn for the current step.
+   */
+  steps?: number;
+  /** From this step on, the text moves out and the visual fills the whole slide. */
+  expandAt?: number;
+  /** Draw the title as the home page's hero: rotating domain words over a bold line. */
+  hero?: boolean;
   /** What the presenter says, shown on the presenter's notes overlay (key N). */
   notes?: string;
 }
