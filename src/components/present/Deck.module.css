@@ -511,3 +511,12 @@
     transform: translateY(18px);
   }
 }
+
+/* Partner logos on the opening and closing slides: centred when the slide is. */
+.partners {
+  align-items: flex-start;
+}
+
+.body[data-layout='centre'] .partners {
+  align-items: center;
+}

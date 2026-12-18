@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ArrowIcon from '@/components/ui/ArrowIcon';
 import BrandMark from '@/components/ui/BrandMark';
+import Partners from '@/components/ui/Partners';
 import RotatingWord from '@/components/sections/RotatingWord';
 import { hero } from '@/content/home';
 import type { DeckContent, DeckPart, Slide } from '@/types/presentation';
@@ -208,20 +209,26 @@ export default function Deck({ deck }: { deck: DeckContent }) {
               </ul>
             )}
             {slide.id === 'title' && (
-              <p className={styles.team}>
-                {deck.team.join(' · ')}
-                <span>Supervised by {deck.supervisor} · University of Zambia</span>
-              </p>
+              <>
+                <p className={styles.team}>
+                  {deck.team.join(' · ')}
+                  <span>Supervised by {deck.supervisor} · University of Zambia</span>
+                </p>
+                <Partners className={styles.partners} />
+              </>
             )}
             {slide.id === 'close' && (
-              <p className={styles.team}>
-                {deck.team.join(' · ')}
-                <span>Supervised by {deck.supervisor} · University of Zambia</span>
-              </p>
+              <>
+                <p className={styles.team}>
+                  {deck.team.join(' · ')}
+                  <span>Supervised by {deck.supervisor} · University of Zambia</span>
+                </p>
+                <Partners className={styles.partners} />
+              </>
             )}
           </section>
           <section className={styles.visual} aria-label="Slide visual">
-            <Visual visual={slide.visual} step={step} />
+            <Visual visual={slide.visual} step={step} stepped={steps > 0} />
           </section>
         </main>
 

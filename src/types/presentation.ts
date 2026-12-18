@@ -99,6 +99,21 @@ export interface ScatterSpec {
   legend?: { kind: DiagramKind; label: string; dashed?: boolean }[];
 }
 
+/** An organisation shown by its logo; without one, its initials stand in. */
+export interface LogoItem {
+  name: string;
+  /** Initials or short name, shown under the logo and as the stand-in. */
+  short: string;
+  /** Path under /public, e.g. /present/logos/unza.png. */
+  logo?: string;
+}
+
+export interface LogoGroup {
+  label?: string;
+  colour: DomainColour;
+  items: LogoItem[];
+}
+
 export interface StatItem {
   value: string;
   label: string;
@@ -124,6 +139,15 @@ export type SlideVisual =
   | { type: 'systems' }
   | { type: 'transforms'; rows: { name: string; before: string; after: string; colour: DomainColour }[] }
   | { type: 'stats'; items: StatItem[]; note?: string }
+  | {
+      type: 'logos';
+      /** With slide steps, one group appears per step; otherwise all show at once. */
+      groups: LogoGroup[];
+      /** The last tile, e.g. "and many more". */
+      more?: string;
+      /** Small print under the logos. */
+      note?: string;
+    }
   | {
       type: 'threats';
       /** Shown before the first step. */

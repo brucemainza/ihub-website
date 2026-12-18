@@ -800,6 +800,98 @@ export const deck: DeckContent = {
             'What does it cost? The software costs nothing: it is all open source. The whole platform runs on one small server with two CPUs and four gigabytes of memory. HTTPS is free. No paid cloud service is needed. The real costs are the server and support staff, which keeps IDA affordable.',
         },
         {
+          id: 'universities',
+          kicker: 'Who it is for',
+          titleThin: 'Built for UNZA.',
+          titleBold: 'Ready for every campus.',
+          lead: 'Every Zambian university faces the same scattered systems. IDA starts at UNZA and can serve any of them.',
+          layout: 'centre',
+          visual: {
+            type: 'logos',
+            groups: [
+              {
+                colour: 'research',
+                items: [
+                  { name: 'University of Zambia', short: 'UNZA', logo: '/present/logos/unza.png' },
+                  { name: 'Copperbelt University', short: 'CBU' },
+                  { name: 'Mulungushi University', short: 'Mulungushi' },
+                  { name: 'Chalimbana University', short: 'Chalimbana' },
+                  { name: 'Mukuba University', short: 'Mukuba' },
+                  { name: 'Kwame Nkrumah University', short: 'Kwame Nkrumah' },
+                  { name: 'Levy Mwanawasa Medical University', short: 'LMMU' },
+                  { name: 'Palabana University', short: 'Palabana' },
+                  { name: 'Robert Kapasa Makasa University', short: 'RKMU' },
+                  { name: 'University of Lusaka', short: 'UNILUS' },
+                  { name: 'Cavendish University Zambia', short: 'Cavendish' },
+                  { name: 'ZCAS University', short: 'ZCAS' },
+                  { name: 'Northrise University', short: 'Northrise', logo: '/present/logos/northrise.png' },
+                ],
+              },
+            ],
+            more: 'and many more',
+            note: 'Shown as examples of who could use IDA. Logos belong to their owners; no partnership or endorsement is implied.',
+          },
+          notes:
+            'IDA is built at UNZA, but every university in Zambia, public and private, faces the same problem: data in scattered systems and reports assembled by hand. The Copperbelt University, Mulungushi, Chalimbana and many more could run the same platform with their own sources.',
+        },
+        {
+          id: 'beyond',
+          kicker: 'Beyond universities',
+          titleThin: 'A prototype for',
+          titleBold: 'something bigger.',
+          lead: 'IDA today is a working prototype built on one university’s research data. The same pipeline, data model and security can grow into a robust platform for any organisation that reports from scattered systems.',
+          points: [
+            'Ministries could see sector figures from their own systems, without waiting for hand-made returns.',
+            'Public bodies could follow the institutions they oversee, from one trusted source.',
+            'NGOs could report programme results to funders without rebuilding spreadsheets.',
+            'Each new organisation adds its own connectors; nothing that already works has to change.',
+          ],
+          steps: 3,
+          visual: {
+            type: 'logos',
+            groups: [
+              {
+                label: 'Government ministries',
+                colour: 'staff',
+                items: [
+                  { name: 'Ministry of Education', short: 'Education', logo: '/present/logos/moe.png' },
+                  { name: 'Ministry of Technology and Science', short: 'Technology & Science', logo: '/present/logos/mots.png' },
+                  { name: 'Ministry of Health', short: 'Health', logo: '/present/logos/moh.png' },
+                  { name: 'Ministry of Finance and National Planning', short: 'Finance & Planning', logo: '/present/logos/mofnp.png' },
+                ],
+              },
+              {
+                label: 'Public institutions',
+                colour: 'learning',
+                items: [
+                  { name: 'Higher Education Authority', short: 'HEA' },
+                  { name: 'Zambia Statistics Agency', short: 'ZamStats' },
+                  { name: 'Technical Education, Vocational and Entrepreneurship Training Authority', short: 'TEVETA' },
+                  { name: 'Examinations Council of Zambia', short: 'ECZ', logo: '/present/logos/ecz.png' },
+                  { name: 'National Science and Technology Council', short: 'NSTC' },
+                  { name: 'Smart Zambia Institute', short: 'Smart Zambia' },
+                ],
+              },
+              {
+                label: 'NGOs',
+                colour: 'reporting',
+                items: [
+                  { name: 'UNICEF Zambia', short: 'UNICEF', logo: '/present/logos/unicef.png' },
+                  { name: 'World Vision Zambia', short: 'World Vision' },
+                  { name: 'Camfed Zambia', short: 'Camfed' },
+                  { name: 'Zambia Red Cross Society', short: 'Red Cross', logo: '/present/logos/redcross.png' },
+                  { name: 'Churches Health Association of Zambia', short: 'CHAZ' },
+                  { name: 'Save the Children', short: 'Save the Children' },
+                ],
+              },
+            ],
+            more: 'and more',
+            note: 'Shown as examples of who could use IDA. Logos belong to their owners; no partnership or endorsement is implied.',
+          },
+          notes:
+            'We want to be clear: what you have seen is a prototype. It proves the idea on one university’s research data. The same design, connectors, a cleaned data model and security in layers, can grow into a much more robust system. Press Next for each group. Government ministries, such as Education, Technology and Science, Health and Finance, could see their sector without waiting for hand-made returns. Public institutions such as the Higher Education Authority, ZamStats, TEVETA and the Examinations Council could follow the institutions they oversee. And NGOs could report results to their funders from one trusted source.',
+        },
+        {
           id: 'business',
           kicker: 'Business model · proposed',
           titleThin: 'How IDA',

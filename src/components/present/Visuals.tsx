@@ -348,8 +348,45 @@ function Threats({ stats, note, attacks, step }: Extract<SlideVisual, { type: 't
   );
 }
 
+function Logos({ groups, more, note, step, stepped }: Extract<SlideVisual, { type: 'logos' }> & { step: number; stepped: boolean }) {
+  const shown = stepped ? groups.slice(0, step) : groups;
+  return (
+    <div className={styles.logosWrap}>
+      {shown.map((group, g) => (
+        <section key={group.label ?? g} className={styles.logoGroup} style={colour(group.colour)}>
+          {group.label && <span className={styles.logoLabel}>{group.label}</span>}
+          <ul className={styles.logos}>
+            {group.items.map((item, i) => (
+              <li key={item.name} title={item.name} style={delay(i, 0.07, 0.1)}>
+                <span className={styles.logoBox}>
+                  {item.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- static export, small local files
+                    <img src={item.logo} alt={item.name} />
+                  ) : (
+                    <b aria-label={item.name}>{item.short}</b>
+                  )}
+                </span>
+                <small>{item.short}</small>
+              </li>
+            ))}
+            {more && g === groups.length - 1 && (
+              <li className={styles.logoMore} style={delay(group.items.length, 0.07, 0.1)}>
+                <span className={styles.logoBox}>
+                  <b>+</b>
+                </span>
+                <small>{more}</small>
+              </li>
+            )}
+          </ul>
+        </section>
+      ))}
+      {note && (!stepped || step >= groups.length) && <p className={styles.logoNote}>{note}</p>}
+    </div>
+  );
+}
+
 /** Draws a slide's visual from its description. */
-export default function Visual({ visual, step = 0 }: { visual: SlideVisual; step?: number }) {
+export default function Visual({ visual, step = 0, stepped = false }: { visual: SlideVisual; step?: number; stepped?: boolean }) {
   switch (visual.type) {
     case 'diagram':
       return <UmlDiagram spec={visual} />;
@@ -369,6 +406,8 @@ export default function Visual({ visual, step = 0 }: { visual: SlideVisual; step
       return <Systems />;
     case 'transforms':
       return <Transforms rows={visual.rows} />;
+    case 'logos':
+      return <Logos {...visual} step={step} stepped={stepped} />;
     case 'threats':
       return <Threats {...visual} step={step} />;
     case 'stats':

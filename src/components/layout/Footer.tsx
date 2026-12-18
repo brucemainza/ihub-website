@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import BrandMark from '@/components/ui/BrandMark';
+import Partners from '@/components/ui/Partners';
 import ArrowIcon from '@/components/ui/ArrowIcon';
 import SmartLink from '@/components/ui/SmartLink';
 import type { FooterContent, InvitationContent, NavLink, Word } from '@/types/content';
@@ -100,6 +101,7 @@ export default function Footer({ invitation, content }: FooterProps) {
               {content.taglineThin} <strong>{content.taglineBold}</strong>
             </p>
             <p className={styles.about}>{content.about}</p>
+            <Partners className={styles.partners} />
           </div>
         </div>
 
