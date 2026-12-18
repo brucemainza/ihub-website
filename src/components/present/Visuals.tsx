@@ -321,6 +321,33 @@ function Close() {
   );
 }
 
+/** Step 0 shows the figures; each step then pops up one attack and opens its defence. */
+function Threats({ stats, note, attacks, step }: Extract<SlideVisual, { type: 'threats' }> & { step: number }) {
+  if (step === 0) return <Stats items={stats} note={note} />;
+  return (
+    <ol className={styles.attacks}>
+      {attacks.slice(0, step).map((attack, i) => (
+        <li key={attack.name} style={colour(attack.colour)} data-current={i === step - 1}>
+          <div className={styles.attack}>
+            <span>{`Attack ${String(i + 1).padStart(2, '0')}`}</span>
+            <strong>{attack.name}</strong>
+            <p>{attack.what}</p>
+          </div>
+          <i className={styles.attackArrow} aria-hidden="true" />
+          <div className={styles.defence}>
+            <span>What IDA does</span>
+            <ul>
+              {attack.fixes.map((fix) => (
+                <li key={fix}>{fix}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /** Draws a slide's visual from its description. */
 export default function Visual({ visual, step = 0 }: { visual: SlideVisual; step?: number }) {
   switch (visual.type) {
@@ -342,6 +369,8 @@ export default function Visual({ visual, step = 0 }: { visual: SlideVisual; step
       return <Systems />;
     case 'transforms':
       return <Transforms rows={visual.rows} />;
+    case 'threats':
+      return <Threats {...visual} step={step} />;
     case 'stats':
       return <Stats items={visual.items} note={visual.note} />;
     case 'cards':

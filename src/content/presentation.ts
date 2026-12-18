@@ -547,18 +547,72 @@ export const deck: DeckContent = {
             'Every step is a reviewed pull request with its own tests and decision record.',
             'The plan, the threat model and the security policy are in the repository for anyone to read.',
           ],
+          steps: 5,
+          expandAt: 1,
           visual: {
-            type: 'stats',
-            items: [
+            type: 'threats',
+            stats: [
               { value: '20', label: 'attack types in the threat model', colour: 'reporting' },
               { value: '9', label: 'hardening steps delivered', colour: 'research' },
               { value: '93%', label: 'minimum test coverage, enforced', colour: 'students' },
               { value: '0', label: 'secrets in the code, checked on every commit', colour: 'staff' },
             ],
-            note: 'Threat model: denial of service, man in the middle, phishing, ransomware, password and brute-force attacks, SQL injection, session hijacking, cross-site scripting, malware and more.',
+            note: 'Press Next to see five of the most common attacks, and what IDA does about each.',
+            attacks: [
+              {
+                name: 'Phishing and stolen passwords',
+                what: 'A fake email tricks someone into handing over their password.',
+                fixes: [
+                  'There are no passwords to steal: people sign in with Google or a one-time email code that expires in 10 minutes.',
+                  'An authenticator app is a second step for anyone who manages users or reads sensitive data.',
+                  'Our emails link only to the site itself and say IDA never asks for a code.',
+                ],
+                colour: 'students',
+              },
+              {
+                name: 'Brute force',
+                what: 'A program guesses sign-in codes, over and over.',
+                fixes: [
+                  'Five wrong tries per code, and at most five codes an hour per address.',
+                  'Ten wrong codes in 24 hours lock the address for at least 30 minutes; the owner is emailed and it is audited.',
+                  'fail2ban blocks repeat offenders on the server.',
+                ],
+                colour: 'research',
+              },
+              {
+                name: 'Denial of service',
+                what: 'A flood of requests tries to knock the site offline.',
+                fixes: [
+                  'Nginx limits each address to 15 requests a second and 50 connections, and cuts off slow clients.',
+                  'The API refuses work beyond 64 requests at once; containers have CPU and memory ceilings.',
+                  'The app adds its own limits on sign-in, exports and Explore.',
+                ],
+                colour: 'staff',
+              },
+              {
+                name: 'SQL injection',
+                what: 'Typed-in text tries to run commands against the database.',
+                fixes: [
+                  'Every query uses parameters; Explore accepts only names from an allow-list.',
+                  'The app’s database login owns nothing; the analytics database opens read-only.',
+                  'The query builder is fuzz-tested with thousands of generated inputs.',
+                ],
+                colour: 'learning',
+              },
+              {
+                name: 'Cross-site scripting',
+                what: 'A planted script runs in another user’s browser.',
+                fixes: [
+                  'React escapes everything it shows, and a lint rule forbids raw HTML and eval.',
+                  'A Content-Security-Policy with a fresh nonce on every page blocks unknown scripts.',
+                  'The site refuses to be framed by other sites.',
+                ],
+                colour: 'reporting',
+              },
+            ],
           },
           notes:
-            'We did not stop at good intentions. We wrote down twenty kinds of attack, from denial of service and phishing to ransomware and SQL injection, and for each one recorded what protects us. Then we hardened the platform in nine steps, each a reviewed pull request with its own tests. Test coverage may never fall below ninety-three percent, and a scanner refuses any commit that contains a secret.',
+            'We did not stop at good intentions. We wrote down twenty kinds of attack and, for each, what protects us, then hardened the platform in nine tested steps. Press Next five times; each press brings up one common attack and opens what IDA does about it. One: phishing. There is no password to steal, and sensitive roles add an authenticator app. Two: brute force. Guessing is capped, and ten wrong codes lock the address and email its owner. Three: denial of service. Nginx and the app limit every address, so a flood gets “slow down” instead of taking us offline. Four: SQL injection. Every query uses parameters and the database login can do almost nothing. Five: cross-site scripting. Nothing raw is ever rendered, and a fresh security policy on every page blocks unknown scripts.',
         },
         {
           id: 'request-path',

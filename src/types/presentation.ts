@@ -124,6 +124,14 @@ export type SlideVisual =
   | { type: 'systems' }
   | { type: 'transforms'; rows: { name: string; before: string; after: string; colour: DomainColour }[] }
   | { type: 'stats'; items: StatItem[]; note?: string }
+  | {
+      type: 'threats';
+      /** Shown before the first step. */
+      stats: StatItem[];
+      note?: string;
+      /** One attack per step: it pops up, then what IDA does about it opens beside it. */
+      attacks: { name: string; what: string; fixes: string[]; colour: DomainColour }[];
+    }
   | { type: 'cards'; items: CardItem[]; columns?: number; footer?: { label: string; steps: string[] } }
   | { type: 'layers' }
   | { type: 'delivery'; stats: StatItem[] }
