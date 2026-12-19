@@ -116,8 +116,8 @@ export const systems: SystemsContent = {
     {
       domain: 'Learning',
       colour: 'learning',
-      status: 'Roadmap',
-      systems: [{ name: 'Learning Management System', access: ['Connector'] }],
+      status: 'Pilot',
+      systems: [{ name: 'Learning Management System', access: ['Moodle'] }],
     },
   ],
 };

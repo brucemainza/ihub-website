@@ -149,17 +149,6 @@ export const deck: DeckContent = {
             'Here is the reality. Press Next to open each group; the text makes way and the diagram fills the screen. Data sources: research sits in OpenAlex, ORCID, the repository and fifteen journals. Student information: accommodation, Moodle and Google Classroom. Staff roster: the financial and employment modules. And institution management, heads of department, deans and the Vice-Chancellors, receive reports that people assemble from all of them by hand, so totals disagree and papers are counted twice.',
         },
         {
-          id: 'evidence',
-          kicker: 'The evidence',
-          titleThin: 'We',
-          titleBold: 'checked.',
-          lead: 'We compared one school’s hand-made quarterly report with IDA’s research data (30 November 2026 release).',
-          points: ['The work was being done twice: staff were typing in publications the university already had.'],
-          visual: { type: 'dots', total: 28, filled: 22, caption: 'publications in the report were already in IDA' },
-          notes:
-            'We did not just assume this. We took one school’s hand-made quarterly report and checked it against our data. 22 of the 28 publications listed were already there. Staff were retyping what the university already knew.',
-        },
-        {
           id: 'solution',
           kicker: 'The solution',
           titleThin: 'One Platform.',
@@ -209,18 +198,7 @@ export const deck: DeckContent = {
           lead: 'Each domain is labelled honestly: Live, Pilot or Roadmap. We never promise what is not built.',
           visual: { type: 'domains' },
           notes:
-            'IDA covers five domains. Research analytics and institutional reporting are live. Student and staff analytics are in pilot on real, anonymised data. Learning analytics is on the roadmap. Every label tells you exactly where we are.',
-        },
-        {
-          id: 'demo',
-          kicker: 'Live demo',
-          titleThin: 'See it',
-          titleBold: 'in action.',
-          lead: 'Every domain has its own dashboard, in its own colour.',
-          points: ['Figures on this website are illustrative; the platform itself runs on UNZA data.'],
-          visual: { type: 'demo' },
-          notes:
-            'Let me show you the dashboards. Click through the domains. Note that the figures on this public website are illustrative; the platform itself runs on real UNZA data behind sign-in. Now Chilandu will show you how the data gets there.',
+            'IDA covers five domains. Research analytics and institutional reporting are live. Student and staff analytics are in pilot on real, anonymised data. Learning analytics is on the roadmap. Every label tells you exactly where we are. Now Chilandu will show you how the data gets there.',
         },
       ],
     },
