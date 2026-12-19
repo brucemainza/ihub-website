@@ -457,9 +457,9 @@ export const deck: DeckContent = {
           kicker: 'Security · the threat model',
           titleThin: 'Twenty attacks,',
           titleBold: 'planned for.',
-          lead: 'We listed twenty kinds of attack, from phishing to ransomware, and hardened the platform against each in nine tested steps.',
+          lead: 'We listed twenty kinds of attack, from phishing to ransomware, and planned a tested defence for each.',
           points: [
-            'Every step is a reviewed pull request with its own tests and decision record.',
+            'Every defence is a reviewed pull request with its own tests and decision record.',
             'The plan, the threat model and the security policy are in the repository for anyone to read.',
           ],
           steps: 5,
@@ -468,8 +468,6 @@ export const deck: DeckContent = {
             type: 'threats',
             stats: [
               { value: '20', label: 'attack types in the threat model', colour: 'reporting' },
-              { value: '9', label: 'hardening steps delivered', colour: 'research' },
-              { value: '93%', label: 'minimum test coverage, enforced', colour: 'students' },
               { value: '0', label: 'secrets in the code, checked on every commit', colour: 'staff' },
             ],
             note: 'Press Next to see five of the most common attacks, and what IDA does about each.',
@@ -527,7 +525,7 @@ export const deck: DeckContent = {
             ],
           },
           notes:
-            'We did not stop at good intentions. We wrote down twenty kinds of attack and, for each, what protects us, then hardened the platform in nine tested steps. Press Next five times; each press brings up one common attack and opens what IDA does about it. One: phishing. There is no password to steal, and sensitive roles add an authenticator app. Two: brute force. Guessing is capped, and ten wrong codes lock the address and email its owner. Three: denial of service. Nginx and the app limit every address, so a flood gets “slow down” instead of taking us offline. Four: SQL injection. Every query uses parameters and the database login can do almost nothing. Five: cross-site scripting. Nothing raw is ever rendered, and a fresh security policy on every page blocks unknown scripts.',
+            'We did not stop at good intentions. We wrote down twenty kinds of attack and, for each, what protects us. Press Next five times; each press brings up one common attack and opens what IDA does about it. One: phishing. There is no password to steal, and sensitive roles add an authenticator app. Two: brute force. Guessing is capped, and ten wrong codes lock the address and email its owner. Three: denial of service. Nginx and the app limit every address, so a flood gets “slow down” instead of taking us offline. Four: SQL injection. Every query uses parameters and the database login can do almost nothing. Five: cross-site scripting. Nothing raw is ever rendered, and a fresh security policy on every page blocks unknown scripts.',
         },
         {
           id: 'limits',
