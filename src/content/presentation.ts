@@ -322,9 +322,9 @@ export const deck: DeckContent = {
           titleBold: 'architecture.',
           lead: 'A weekly pipeline builds the data; one university server runs the platform.',
           points: [
-            'Nginx is the only public door.',
-            'Research data is read-only analytics (DuckDB).',
-            'Accounts and reporting live in PostgreSQL; student extracts stay as private files.',
+            'Source systems: four public research sources, plus private student records.',
+            'GitHub weekly pipeline: fetch, clean and match, then publish a dated database release.',
+            'University server: Docker behind Nginx, the only public door. Research in DuckDB (read-only), accounts and reports in PostgreSQL, student extracts private.',
           ],
           visual: {
             type: 'diagram',
