@@ -340,6 +340,81 @@
   text-align: right;
 }
 
+/* ---------- Estate: the university's systems ---------- */
+.estateWrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3vh;
+  width: 100%;
+  height: 100%;
+}
+
+.estate {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.2vw;
+}
+
+.estate section {
+  padding: 2.4vh 1.2vw;
+  background: var(--bg);
+  border: 1px solid var(--rule-10);
+  border-top: 4px solid var(--c);
+  animation: rise 0.7s var(--ease-change) both;
+}
+
+.estate header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1vw;
+  margin-bottom: 1.4vh;
+}
+
+.estate header strong {
+  font-size: clamp(17px, 1.3vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.estate header span {
+  font-size: clamp(16px, 1.2vw, 26px);
+  font-weight: 600;
+  color: var(--c);
+}
+
+.estate li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3vh;
+  padding: 1.1vh 0;
+  border-top: 1px solid var(--rule-5);
+  animation: rise 0.6s var(--ease-change) both;
+}
+
+.estate li span {
+  font-size: clamp(14px, 1vw, 21px);
+  line-height: 1.3;
+}
+
+.estate li em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: clamp(11px, 0.78vw, 16px);
+  color: var(--ink-58);
+}
+
+.estateFooter {
+  align-self: center;
+  padding: 1.6vh 2vw;
+  border: 1px dashed var(--rule-10);
+  font-size: clamp(16px, 1.25vw, 27px);
+  text-align: center;
+  animation: rise 0.7s var(--ease-change) both;
+}
+
 /* ---------- Transforms ---------- */
 .transforms {
   display: flex;

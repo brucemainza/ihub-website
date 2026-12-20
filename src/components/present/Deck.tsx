@@ -138,7 +138,6 @@ export default function Deck({ deck }: { deck: DeckContent }) {
                 >
                   <span>{pad(i + 1)}</span>
                   {item.title}
-                  <em>{item.presenter}</em>
                 </button>
               ))}
             </nav>
@@ -175,7 +174,6 @@ export default function Deck({ deck }: { deck: DeckContent }) {
           <section className={styles.copy}>
             <span className={styles.kicker}>
               {slide.kicker}
-              <i>· {part.presenter}</i>
             </span>
             {slide.hero ? (
               <>
@@ -217,15 +215,8 @@ export default function Deck({ deck }: { deck: DeckContent }) {
                 <Partners className={styles.partners} />
               </>
             )}
-            {slide.id === 'close' && (
-              <>
-                <p className={styles.team}>
-                  {deck.team.join(' · ')}
-                  <span>Supervised by {deck.supervisor} · University of Zambia</span>
-                </p>
-                <Partners className={styles.partners} />
-              </>
-            )}
+            {/* Names appear on the title slide only. */}
+            {slide.id === 'close' && <Partners className={styles.partners} />}
           </section>
           <section className={styles.visual} aria-label="Slide visual">
             <Visual visual={slide.visual} step={step} stepped={steps > 0} />
@@ -234,7 +225,7 @@ export default function Deck({ deck }: { deck: DeckContent }) {
 
         {notes && slide.notes && (
           <aside className={styles.notes} aria-label="Speaker notes">
-            <span className="label">Speaker notes · {part.presenter}</span>
+            <span className="label">Speaker notes · Part {partIndex + 1}</span>
             <p>{slide.notes}</p>
           </aside>
         )}

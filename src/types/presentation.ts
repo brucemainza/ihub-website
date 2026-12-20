@@ -137,6 +137,16 @@ export type SlideVisual =
   | { type: 'domains' }
   | { type: 'demo' }
   | { type: 'systems' }
+  | {
+      type: 'estate';
+      /** The headline before the first step, e.g. "15". */
+      count: string;
+      countLabel: string;
+      /** One group appears per step. */
+      groups: { label: string; colour: DomainColour; systems: { name: string; host: string }[] }[];
+      /** Shown once every group is in. */
+      footer?: string;
+    }
   | { type: 'transforms'; rows: { name: string; before: string; after: string; colour: DomainColour }[] }
   | { type: 'stats'; items: StatItem[]; note?: string }
   | {

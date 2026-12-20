@@ -48,6 +48,69 @@ export const deck: DeckContent = {
             'Press Next once for each question, then once more for the answer. Let me ask three simple questions. How many papers did we publish last year? How many postgraduates does each school have? Which departments have filed this quarter’s return? Today nobody can answer these in seconds, because the data sits in different systems.',
         },
         {
+          id: 'unza-systems',
+          kicker: 'The reality at UNZA',
+          titleThin: 'Fifteen systems.',
+          titleBold: 'No single view.',
+          lead: 'The University of Zambia runs its day-to-day work on at least fifteen separate systems.',
+          points: [
+            'Each has its own login, its own data and its own exports.',
+            'One cross-cutting question means pulling from several of them by hand.',
+            'Analytics across them takes days or weeks, not seconds.',
+          ],
+          steps: 5,
+          expandAt: 1,
+          visual: {
+            type: 'estate',
+            count: '15',
+            countLabel: 'systems run the University of Zambia, day to day',
+            groups: [
+              {
+                label: 'Student information',
+                colour: 'students',
+                systems: [
+                  { name: 'Undergraduate Students Information System', host: 'sis.unza.zm' },
+                  { name: 'Postgraduate Students Information System', host: 'pgonline.unza.zm' },
+                  { name: 'Distance Education Student Information System', host: 'online.unza.zm' },
+                ],
+              },
+              {
+                label: 'Learning management',
+                colour: 'learning',
+                systems: [
+                  { name: 'Undergraduate LMS', host: 'moodle.unza.zm' },
+                  { name: 'Postgraduate LMS', host: 'pglms.unza.zm' },
+                  { name: 'Graduate School of Business LMS', host: 'gsblms.unza.zm' },
+                  { name: 'ZAOU LMS', host: 'zoulms.unza.zm' },
+                  { name: 'Distance Education LMS', host: 'lms.unza.zm' },
+                  { name: 'E-Campus LMS', host: 'ecampuslms.unza.zm' },
+                ],
+              },
+              {
+                label: 'Research',
+                colour: 'research',
+                systems: [
+                  { name: 'UNZA Journal Platform', host: 'journals.unza.zm' },
+                  { name: 'Integrated Research Information Management System', host: 'rims.unza.ac.zm' },
+                  { name: 'Research Ethics Management System', host: 'ethics.unza.ac.zm' },
+                ],
+              },
+              {
+                label: 'Staff and HR',
+                colour: 'staff',
+                systems: [
+                  { name: 'Human Resource and Payroll', host: 'hr.unza.zm' },
+                  { name: 'Academic Promotions', host: 'academicpromotion.unza.zm' },
+                  { name: 'Performance Management', host: 'pms.unza.zm' },
+                ],
+              },
+            ],
+            footer: 'Fifteen logins, fifteen exports, and no single view across them. That is the gap IDA closes.',
+          },
+          notes:
+            'This is not a hypothetical. The University of Zambia runs on at least fifteen systems. Press Next to open each group. Three student information systems: undergraduate, postgraduate and distance education. Six learning management systems: undergraduate Moodle, postgraduate, the Graduate School of Business, ZAOU, distance education and e-Campus. Three research systems: the journal platform, the research information management system and research ethics. And three for staff: HR and payroll, academic promotions and performance management. Each one works on its own. But ask a question that cuts across them, and someone has to export, copy and reconcile by hand. That takes days or weeks. Press Next once more for the closing line.',
+        },
+        {
           id: 'problem',
           kicker: 'The problem',
           titleThin: 'Scattered',

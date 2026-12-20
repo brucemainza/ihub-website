@@ -217,6 +217,47 @@ function Cards({ items, columns = 2, footer }: Extract<SlideVisual, { type: 'car
   );
 }
 
+/** A university's systems: a headline count, then one group of systems per step, then a closing line. */
+function Estate({ count, countLabel, groups, footer, step }: Extract<SlideVisual, { type: 'estate' }> & { step: number }) {
+  if (step === 0) {
+    return (
+      <div className={styles.statsWrap}>
+        <div className={styles.stats}>
+          <div className={styles.stat} style={colour('ink')}>
+            <strong>
+              <CountUp value={count} />
+            </strong>
+            <span>{countLabel}</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className={styles.estateWrap}>
+      <div className={styles.estate}>
+        {groups.slice(0, step).map((group) => (
+          <section key={group.label} style={colour(group.colour)}>
+            <header>
+              <strong>{group.label}</strong>
+              <span>{group.systems.length}</span>
+            </header>
+            <ul>
+              {group.systems.map((system, i) => (
+                <li key={system.host} style={delay(i, 0.06, 0.1)}>
+                  <span>{system.name}</span>
+                  <em>{system.host}</em>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      {footer && step > groups.length && <p className={styles.estateFooter}>{footer}</p>}
+    </div>
+  );
+}
+
 const RING_COLOURS = ['research', 'students', 'staff', 'reporting'];
 
 function Layers() {
@@ -404,6 +445,8 @@ export default function Visual({ visual, step = 0, stepped = false }: { visual: 
       return <Demo />;
     case 'systems':
       return <Systems />;
+    case 'estate':
+      return <Estate {...visual} step={stepped ? step : visual.groups.length + 1} />;
     case 'transforms':
       return <Transforms rows={visual.rows} />;
     case 'logos':
